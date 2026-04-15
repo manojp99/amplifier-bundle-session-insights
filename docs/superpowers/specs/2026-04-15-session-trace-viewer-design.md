@@ -59,7 +59,15 @@ amplifier_app_log_viewer/
 |--------|-------------|
 | New route: `GET /trace` | Serves `trace.html` template |
 | New API: `GET /api/session/<id>/transcript` | **v2 deliverable.** Returns `transcript.jsonl` data (not currently exposed). Deferred to keep v1 scope clean. |
-| All other endpoints | Reused as-is: `/api/projects`, `/api/sessions`, `/api/events/list`, `/api/events/<session_id>/<line_num>`, `/api/events/since` |
+| Reused: `GET /api/projects` | Project list |
+| Reused: `GET /api/sessions` | Session list |
+| Reused: `GET /api/events/list` | Lightweight event list (turn builder primary source) |
+| Reused: `GET /api/events/<session_id>/<line_num>` | Full event detail via byte-offset O(1) access |
+| Reused: `GET /api/events/since` | Polling endpoint |
+| Reused: `GET /api/status` | Scan status — useful for showing if session data is stale |
+| Reused: `POST /api/refresh` | Trigger manual rescan |
+| Reused: `GET /api/session/<session_id>/metadata` | Session metadata including `parent_id`, `agent_name` — critical for child session correlation |
+| Not used: `GET /api/events` | Deprecated, not used by trace viewer |
 
 ### Frontend Components
 
@@ -77,27 +85,27 @@ A tab pair in the shared header: **Events** (links to `/`) and **Trace** (links 
 
 ### Lightweight Event List Fields
 
-The lightweight event list from `/api/events/list` returns the following fields per event: `line_num`, `byte_offset`, `ts`, `event` (type), `lvl` (level), `preview` (truncated text), and `source`. The turn builder uses `event` type for categorization, `ts` for timing, `lvl` for error detection, and `preview` for prompt text extraction.
+The lightweight event list from `/api/events/list` returns the following fields per event: `line`, `byte_offset`, `ts`, `event` (type), `lvl` (level), `session_id`, `preview` (truncated text), and `size` (event byte size). The turn builder uses `event` type for categorization, `ts` for timing, `lvl` for error detection, and `preview` for prompt text extraction.
 
 ### Turn Detection
 
-Turns are detected client-side from the event list returned by `/api/events/list`. A turn starts at `prompt:user` and includes everything until the next `prompt:user` or session end.
+Turns are detected client-side from the event list returned by `/api/events/list`. A turn is delimited by explicit bookend events: `prompt:submit` (start) and `prompt:complete` (end). No inference needed — the boundaries are in the data.
 
 Event sequence within a turn:
 
 ```
-prompt:user              ← Turn N starts
-llm:request              ← Agent thinking
-llm:response             ← Agent responds (has token usage + duration_ms)
-tool:execute             ← Tool call (repeats)
-tool:result              ← Tool result (repeats)
-delegate:agent_spawned   ← Child session started (has sub_session_id, parallel_group_id)
-delegate:agent_completed ← Child returned (has sub_session_id, status)
-content_block:*          ← Response streaming
-prompt:user              ← Turn N+1 starts
+prompt:submit             ← Turn N starts (data.prompt has user text)
+  execution:start         ← Orchestrator begins processing
+  llm:request             ← LLM call
+  llm:response            ← LLM response (has token usage + duration_ms)
+  tool:pre                ← Tool invocation (repeats)
+  tool:post               ← Tool result (repeats)
+  delegate:agent_spawned  ← Child session started (has sub_session_id)
+  delegate:agent_completed← Child returned (has sub_session_id, success boolean)
+  content_block:start/end ← Response streaming
+  execution:end           ← Orchestrator done
+prompt:complete           ← Turn N ends (data.response has assistant reply)
 ```
-
-> **NOTE:** Event type names must be verified against actual events.jsonl before implementation. The names used here (`prompt:user`, `tool:execute`, `tool:result`, `delegate:agent_spawned`, `delegate:agent_completed`) are based on initial investigation and may differ in the actual data. The first implementation task should be to catalog real event types.
 
 ### Turn Data Structure
 
@@ -111,21 +119,21 @@ Turn {
   startTs: "2026-04-15T10:22:31.000Z",
   endTs: "2026-04-15T10:23:13.500Z",
   durationMs: 42500,
-  userPrompt: "Refactor the auth module",   // from prompt:user preview
+  userPrompt: "Refactor the auth module",   // from prompt:submit preview
   eventCount: 48,
   llmCalls: 2,                              // count of llm:request
-  toolCalls: 5,                             // count of tool:execute
+  toolCalls: 5,                             // count of tool:pre
   delegations: [                            // from delegate:agent_spawned
     {
       agent: "foundation:explorer",
       subSessionId: "abc_foundation-explorer",
-      status: "success",
+      success: true,
       parallelGroupId: "pg_001"
     },
     {
       agent: "foundation:zen-architect",
       subSessionId: "abc_foundation-zen-architect",
-      status: "success",
+      success: true,
       parallelGroupId: "pg_001"
     }
   ],
@@ -143,7 +151,26 @@ Turn {
 3. Render nested under the parent delegation row, indented one level
 4. If the child itself has delegations, those appear collapsed (▶) — **one level at a time**. Multiple levels can be simultaneously expanded — expanding a delegation shows its children collapsed, but previously expanded delegations stay open.
 
+Child session metadata (available via `GET /api/session/<session_id>/metadata`) provides additional correlation fields: `parent_id` (direct parent session), `trace_id` (root session ID for the entire delegation chain), `agent_name` (human-readable agent identifier), and `child_span` — all useful for building the delegation chain display and linking child sessions back to their parent delegation anchors.
+
 `parallel_group_id` groups delegations that were spawned together (parallel dispatch). These are visually grouped in the trace.
+
+### Event Type Catalog
+
+All known event types, grouped by category. The trace viewer uses a subset for turn detection, tree building, and error display; the rest are shown as raw events in the trace.
+
+| Category | Event Types | Used by Trace Viewer |
+|----------|-------------|----------------------|
+| **Session lifecycle** | `session:start`, `session:end`, `session:resume`, `session:fork` | Raw events only |
+| **Turn lifecycle** | `prompt:submit`, `prompt:complete` | ✅ Turn detection (bookend markers) |
+| **Execution lifecycle** | `execution:start`, `execution:end` | ✅ Turn tree structure |
+| **LLM** | `llm:request`, `llm:response` | ✅ Token usage, duration, tree node |
+| **Tools** | `tool:pre`, `tool:post` | ✅ Tool bars in trace |
+| **Delegation** | `delegate:agent_spawned`, `delegate:agent_completed`, `delegate:error`, `delegate:agent_cancelled` | ✅ Delegation tree building + error display |
+| **Content streaming** | `content_block:start`, `content_block:end` | Raw events only |
+| **Provider** | `provider:request`, `provider:retry`, `provider:error`, `provider:tool_sequence_repaired` | ✅ Error display |
+| **Artifacts** | `artifact:read`, `artifact:write` | Raw events only |
+| **Other** | `orchestrator:complete`, `skill:loaded`, `cancel:requested`, `cancel:completed` | Raw events only |
 
 ### Event Detail Fetch
 
@@ -202,12 +229,12 @@ Reuses the existing polling pattern: `/api/events/since?session=X&position=<byte
 
 When the session is active and events arrive via poll:
 
-1. `prompt:user` — a new turn row appears at the bottom with a pulsing "active" indicator
+1. `prompt:submit` — a new turn row appears at the bottom with a pulsing "active" indicator
 2. `llm:request` / `llm:response` — purple bars appear/complete in the trace, width set from `duration_ms`
-3. `tool:execute` / `tool:result` — orange bars appear/complete
+3. `tool:pre` / `tool:post` — orange bars appear/complete
 4. `delegate:agent_spawned` — blue bar with agent name, shows "running..." state
 5. `delegate:agent_completed` — blue bar gets completion indicator, chevron (▶) becomes expandable
-6. Next `prompt:user` — current turn "settles" (active indicator removed, final stats computed)
+6. Next `prompt:submit` — current turn "settles" (active indicator removed, final stats computed)
 
 ### Child Session Polling
 
@@ -218,9 +245,9 @@ Child sessions are **not** polled automatically. Only the root/parent session is
 | Case | Handling |
 |------|---------|
 | Events with `lvl: "error"` | Red accent bar + warning icon in trace. Turn summary shows error badge with count |
-| Failed delegation (`delegate:agent_completed` with error status) | Delegation bar turns red instead of green |
-| Tool result containing error | Red accent on `tool:result` bar. Error message shown prominently above raw JSON in detail panel |
-| Session with no `prompt:user` (background/automated) | Entire session treated as one turn, labeled "Session start" |
+| Failed delegation (`delegate:agent_completed` with `success: false`) | Delegation bar turns red instead of green |
+| Tool result containing error | Red accent on `tool:post` bar. Error message shown prominently above raw JSON in detail panel |
+| Session with no `prompt:submit` (background/automated) | Entire session treated as one turn, labeled "Session start" |
 | Child session still running | `delegate:agent_spawned` without matching `delegate:agent_completed` — shows "running..." with spinner |
 | Parallel delegations | Multiple `delegate:agent_spawned` sharing `parallel_group_id` — rendered as adjacent rows with a shared left border accent (2px solid, same color) and a small "parallel" label on the first row of the group |
 | Self-delegation (`_self` suffix in session ID) | Labeled "self-delegation" instead of agent name |
@@ -234,7 +261,7 @@ Child sessions are **not** polled automatically. Only the root/parent session is
 - **Unit tests** for turn detection algorithm — feed known event sequences, assert correct turn boundaries, delegation extraction, and stat computation
 - **Backend tests** for the new `/api/session/<id>/transcript` endpoint — assert correct JSONL parsing and response format
 - **Integration tests** using real session data files from `~/.amplifier/projects/` — load, parse, verify the trace renders without errors
-- **Edge case fixtures** — sessions with no `prompt:user`, parallel delegations, deeply nested children, self-delegations, error states
+- **Edge case fixtures** — sessions with no `prompt:submit`, parallel delegations, deeply nested children, self-delegations, error states
 - **Manual testing** with live sessions — run the viewer alongside `amplifier-app-cli` and verify real-time turn growth and event animation
 
 ## Tech Stack
