@@ -58,7 +58,7 @@ amplifier_app_log_viewer/
 | Change | Description |
 |--------|-------------|
 | New route: `GET /trace` | Serves `trace.html` template |
-| New API: `GET /api/session/<id>/transcript` | Returns `transcript.jsonl` data (not currently exposed) |
+| New API: `GET /api/session/<id>/transcript` | **v2 deliverable.** Returns `transcript.jsonl` data (not currently exposed). Deferred to keep v1 scope clean. |
 | All other endpoints | Reused as-is: `/api/projects`, `/api/sessions`, `/api/events/list`, `/api/events/<session_id>/<line_num>`, `/api/events/since` |
 
 ### Frontend Components
@@ -67,13 +67,17 @@ Three focused JS files instead of one monolith:
 
 - **`trace-app.js`** — Orchestrator. Owns session picker, builds turn list from `/api/events/list`, manages polling via `/api/events/since`, coordinates selection state between spine and detail panel
 - **`trace-tree.js`** — Renders the turn spine and collapsible event trees. Handles expand/collapse, child session fetching, color coding, bar width proportional to duration
-- **`detail-panel.js`** — Right panel. Fetches full event on click via byte-offset O(1) access. Three tabs: Summary, Raw JSON, Context
+- **`detail-panel.js`** — Right panel. Fetches full event on click via byte-offset O(1) access. Two tabs in v1: Summary, Raw JSON. Context tab deferred to v2.
 
 ### View Toggle
 
 A tab pair in the shared header: **Events** (links to `/`) and **Trace** (links to `/trace`). Both preserve the selected project/session in URL query params so switching views keeps context.
 
 ## Data Flow
+
+### Lightweight Event List Fields
+
+The lightweight event list from `/api/events/list` returns the following fields per event: `line_num`, `byte_offset`, `ts`, `event` (type), `lvl` (level), `preview` (truncated text), and `source`. The turn builder uses `event` type for categorization, `ts` for timing, `lvl` for error detection, and `preview` for prompt text extraction.
 
 ### Turn Detection
 
@@ -92,6 +96,8 @@ delegate:agent_completed ← Child returned (has sub_session_id, status)
 content_block:*          ← Response streaming
 prompt:user              ← Turn N+1 starts
 ```
+
+> **NOTE:** Event type names must be verified against actual events.jsonl before implementation. The names used here (`prompt:user`, `tool:execute`, `tool:result`, `delegate:agent_spawned`, `delegate:agent_completed`) are based on initial investigation and may differ in the actual data. The first implementation task should be to catalog real event types.
 
 ### Turn Data Structure
 
@@ -113,12 +119,14 @@ Turn {
     {
       agent: "foundation:explorer",
       subSessionId: "abc_foundation-explorer",
-      status: "success"
+      status: "success",
+      parallelGroupId: "pg_001"
     },
     {
       agent: "foundation:zen-architect",
       subSessionId: "abc_foundation-zen-architect",
-      status: "success"
+      status: "success",
+      parallelGroupId: "pg_001"
     }
   ],
   tokenUsage: { input: 4200, output: 2800 },  // summed from llm:response previews
@@ -133,7 +141,7 @@ Turn {
 1. Call `/api/events/list?session=<sub_session_id>` to get the child's events
 2. Parse the child's events into turns (same algorithm)
 3. Render nested under the parent delegation row, indented one level
-4. If the child itself has delegations, those appear collapsed (▶) — **one level at a time**
+4. If the child itself has delegations, those appear collapsed (▶) — **one level at a time**. Multiple levels can be simultaneously expanded — expanding a delegation shows its children collapsed, but previously expanded delegations stay open.
 
 `parallel_group_id` groups delegations that were spawned together (parallel dispatch). These are visually grouped in the trace.
 
@@ -153,20 +161,20 @@ Each turn is a collapsible row showing:
 
 Expanding a turn reveals the event trace:
 
-- Events as horizontal bars, width proportional to duration (computed from `ts` differences)
-- Color coding: LLM calls = purple, tools = orange, delegations = blue, errors = red, completion = green
+- Events as horizontal bars, width proportional to duration (computed from `ts` differences). Bar width is proportional to the total turn duration (turn duration = 100% container width). Zero-duration events get a minimum width of 4px.
+- Color coding: LLM calls = purple, tools = orange, delegations = blue, errors = red, completion = green. Error events change bar color entirely to red (`#da3633`), replacing the default category color.
 - `delegate:agent_spawned` rows have ▶ chevrons for one-level-at-a-time expansion
 - Expanded child events connected by a left border accent to their parent delegation
 
 ### Detail Panel (Right Panel, 60% Width)
 
-Three tabs:
+V1 ships with two tabs (Summary and Raw). The Context tab is a v2 deliverable — it requires the `/api/session/<id>/transcript` endpoint which is also deferred.
 
-| Tab | Content |
-|-----|---------|
-| **Summary** | Structured view: event type, duration, input/output, token usage, session context |
-| **Raw** | Full JSON with syntax highlighting (reuse existing `json-viewer.js`) |
-| **Context** | Which agent, which parent, which root session, full delegation chain |
+| Tab | Content | Version |
+|-----|---------|---------|
+| **Summary** | Structured view: event type, duration, input/output, token usage, session context | v1 |
+| **Raw** | Full JSON with syntax highlighting (reuse existing `json-viewer.js`) | v1 |
+| **Context** | Which agent, which parent, which root session, full delegation chain | **v2** |
 
 ### Header (Shared)
 
@@ -188,7 +196,7 @@ Reuses the existing polling pattern: `/api/events/since?session=X&position=<byte
 |-------|-----------|----------|
 | **Completed** | All turns collapsed with summary stats | Static, no polling |
 | **Active (between turns)** | Past turns collapsed, waiting indicator | Polling, no new events arriving |
-| **Active (mid-turn)** | Current turn open and growing | New events animate into the trace |
+| **Active (mid-turn)** | Current turn open and growing | New events appear with a simple CSS opacity transition (200ms fade-in). No complex DOM animations. |
 
 ### Mid-Turn Growth
 
@@ -214,12 +222,12 @@ Child sessions are **not** polled automatically. Only the root/parent session is
 | Tool result containing error | Red accent on `tool:result` bar. Error message shown prominently above raw JSON in detail panel |
 | Session with no `prompt:user` (background/automated) | Entire session treated as one turn, labeled "Session start" |
 | Child session still running | `delegate:agent_spawned` without matching `delegate:agent_completed` — shows "running..." with spinner |
-| Parallel delegations | Multiple `delegate:agent_spawned` sharing `parallel_group_id` — visually grouped with shared indent |
+| Parallel delegations | Multiple `delegate:agent_spawned` sharing `parallel_group_id` — rendered as adjacent rows with a shared left border accent (2px solid, same color) and a small "parallel" label on the first row of the group |
 | Self-delegation (`_self` suffix in session ID) | Labeled "self-delegation" instead of agent name |
 | Very long tool output (100k+ tokens) | Detail panel shows truncated preview with "Show full" button |
 | Session with zero events | "Empty session" placeholder |
 | Orphaned child session (parent not found) | Renders normally with "Parent session not found" note |
-| Large sessions (hundreds of turns) | Virtual scrolling for the turn spine — only visible turn DOM nodes rendered |
+| Large sessions (hundreds of turns) | Deferred to v2. V1 renders all turn summary rows (lightweight DOM — just a div per turn). Full virtual scrolling added if performance testing shows it's needed. |
 
 ## Testing Strategy
 
@@ -249,8 +257,8 @@ Child sessions are **not** polled automatically. Only the root/parent session is
 - Modifying the existing event list view at `/`
 - Build tooling or frontend framework adoption
 
-## Open Questions
+## Decisions (Closed Questions)
 
-- Should the trace view support keyboard navigation (arrow keys to move between turns/events, Enter to expand)?
-- What is the ideal polling interval — keep 2 seconds like the existing viewer or allow user configuration?
-- Should expanded turn state persist across page reloads (via localStorage or URL hash)?
+- **Keyboard navigation:** Deferred to v2. No keyboard shortcuts in v1.
+- **Polling interval:** Keep 2s, matching the existing viewer. Not configurable in v1.
+- **Expanded turn state persistence:** Not persisted in v1. Expanding/collapsing is ephemeral — reloading resets all turns to collapsed. localStorage persistence deferred to v2.
