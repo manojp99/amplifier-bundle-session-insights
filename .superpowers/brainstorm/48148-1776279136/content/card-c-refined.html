@@ -1,0 +1,345 @@
+<h2 style="margin:0 0 6px 0;font-size:20px;font-weight:700;color:#e6edf3;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;">Refined: Collapsible Trace + Child Session Correlation</h2>
+<p style="margin:0 0 24px 0;font-size:13px;color:#8b949e;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;">Expanding a <code style="background:#161b22;padding:1px 5px;border-radius:3px;font-size:12px;color:#79c0ff;">delegate()</code> call reveals the child session's events inline. One level at a time — grandchildren start collapsed.</p>
+
+<!-- ═══════════════════════════════════════════════════════════════
+     MAIN APP WINDOW MOCKUP
+════════════════════════════════════════════════════════════════ -->
+<div style="background:#0d1117;border-radius:12px;padding:0;overflow:hidden;border:1px solid #30363d;box-shadow:0 8px 32px rgba(0,0,0,0.5);font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;">
+
+  <!-- ── TOP BAR ── -->
+  <div style="background:#161b22;padding:10px 16px;border-bottom:1px solid #21262d;display:flex;flex-direction:row;justify-content:space-between;align-items:center;">
+    <!-- Left: app name + breadcrumb -->
+    <div style="display:flex;align-items:center;gap:12px;">
+      <span style="color:#e6edf3;font-size:14px;font-weight:700;letter-spacing:-0.2px;">amplifier-session-viewer</span>
+      <span style="color:#8b949e;font-size:12px;display:flex;align-items:center;gap:4px;">
+        <span>my-project</span>
+        <span style="color:#484f58;">›</span>
+        <span>session abc123</span>
+      </span>
+    </div>
+    <!-- Right: filter pills -->
+    <div style="display:flex;align-items:center;gap:6px;">
+      <span style="background:#1f6feb;color:#ffffff;border-radius:10px;padding:2px 10px;font-size:10px;font-weight:600;letter-spacing:0.2px;">All Events</span>
+      <span style="background:#21262d;color:#8b949e;border-radius:10px;padding:2px 10px;font-size:10px;">LLM</span>
+      <span style="background:#21262d;color:#8b949e;border-radius:10px;padding:2px 10px;font-size:10px;">Tools</span>
+      <span style="background:#21262d;color:#8b949e;border-radius:10px;padding:2px 10px;font-size:10px;">Agents</span>
+    </div>
+  </div>
+
+  <!-- ── MAIN AREA: LEFT + RIGHT PANELS ── -->
+  <div style="display:flex;flex-direction:row;min-height:520px;">
+
+    <!-- ═══════════════════════════════
+         LEFT PANEL — TRACE VIEW
+    ════════════════════════════════ -->
+    <div style="width:65%;border-right:1px solid #21262d;overflow-y:auto;position:relative;">
+
+      <!-- Column header row -->
+      <div style="display:flex;align-items:center;padding:5px 12px 5px 0;border-bottom:1px solid #21262d;background:#161b22;">
+        <div style="width:40px;flex-shrink:0;"></div>
+        <div style="flex:1;font-size:9px;color:#484f58;letter-spacing:1px;text-transform:uppercase;padding-left:4px;">Event / Span</div>
+        <div style="width:70px;text-align:right;font-size:9px;color:#484f58;letter-spacing:1px;text-transform:uppercase;padding-right:12px;">Time</div>
+      </div>
+
+      <!-- ─── ROW 1: User Message ─── -->
+      <div style="display:flex;align-items:center;background:#0d1117;padding:5px 12px 5px 0;min-height:34px;border-bottom:1px solid rgba(33,38,45,0.5);">
+        <!-- gutter: 40px, depth 0, no chevron -->
+        <div style="width:40px;flex-shrink:0;display:flex;align-items:center;justify-content:flex-end;padding-right:6px;">
+          <span style="display:inline-block;width:7px;height:7px;border-radius:50%;background:#1f6feb;flex-shrink:0;"></span>
+        </div>
+        <!-- bar area -->
+        <div style="flex:1;display:flex;flex-direction:column;gap:2px;">
+          <span style="font-size:10px;color:#8b949e;line-height:1;">user</span>
+          <div style="position:relative;height:20px;display:flex;align-items:center;">
+            <div style="width:2%;min-width:40px;height:20px;background:#1f6feb;border-radius:3px;display:flex;align-items:center;padding:0 6px;box-sizing:border-box;overflow:hidden;white-space:nowrap;">
+              <span style="font-size:10px;color:#ffffff;font-weight:500;">Refactor auth module</span>
+            </div>
+          </div>
+        </div>
+        <!-- timing -->
+        <div style="width:70px;text-align:right;padding-right:12px;font-size:10px;color:#8b949e;font-family:'SF Mono',Monaco,monospace;flex-shrink:0;">0.0s</div>
+      </div>
+
+      <!-- ─── ROW 2: LLM Call ─── -->
+      <div style="display:flex;align-items:center;background:#111820;padding:5px 12px 5px 0;min-height:34px;border-bottom:1px solid rgba(33,38,45,0.5);">
+        <div style="width:40px;flex-shrink:0;display:flex;align-items:center;justify-content:flex-end;padding-right:6px;">
+          <span style="display:inline-block;width:7px;height:7px;border-radius:50%;background:#8957e5;flex-shrink:0;"></span>
+        </div>
+        <div style="flex:1;display:flex;flex-direction:column;gap:2px;">
+          <span style="font-size:10px;color:#8b949e;line-height:1;">llm:request</span>
+          <div style="position:relative;height:20px;display:flex;align-items:center;">
+            <div style="width:8%;min-width:200px;height:20px;background:linear-gradient(90deg,#6e40c9,#8957e5);border-radius:3px;display:flex;align-items:center;padding:0 8px;box-sizing:border-box;overflow:hidden;white-space:nowrap;">
+              <span style="font-size:10px;color:#e6edf3;">Planning — claude-sonnet-4 • 1.2k tokens</span>
+            </div>
+          </div>
+        </div>
+        <div style="width:70px;text-align:right;padding-right:12px;font-size:10px;color:#8b949e;font-family:'SF Mono',Monaco,monospace;flex-shrink:0;">0.1s — 2.3s</div>
+      </div>
+
+      <!-- ─── ROW 3: delegate(explorer) — EXPANDED ─── -->
+      <div style="display:flex;align-items:center;background:rgba(31,111,235,0.08);padding:5px 12px 5px 0;min-height:34px;border-bottom:1px solid rgba(33,38,45,0.5);border-left:2px solid #1f6feb;cursor:pointer;position:relative;">
+        <div style="width:40px;flex-shrink:0;display:flex;align-items:center;justify-content:space-between;padding-right:6px;padding-left:8px;">
+          <span style="font-size:11px;color:#1f6feb;font-weight:700;line-height:1;">▼</span>
+          <span style="display:inline-block;width:7px;height:7px;border-radius:50%;background:#1f6feb;flex-shrink:0;"></span>
+        </div>
+        <div style="flex:1;display:flex;flex-direction:column;gap:2px;">
+          <span style="font-size:10px;color:#58a6ff;font-weight:600;line-height:1;">delegate</span>
+          <div style="position:relative;height:20px;display:flex;align-items:center;">
+            <div style="width:28%;min-width:220px;height:20px;background:linear-gradient(90deg,#1158b5,#1f6feb);border-radius:3px;display:flex;align-items:center;padding:0 8px;box-sizing:border-box;overflow:hidden;white-space:nowrap;">
+              <span style="font-size:10px;color:#ffffff;font-weight:600;">foundation:explorer — 12.4s</span>
+            </div>
+          </div>
+        </div>
+        <div style="width:70px;text-align:right;padding-right:12px;font-size:10px;color:#58a6ff;font-family:'SF Mono',Monaco,monospace;flex-shrink:0;font-weight:600;">2.3s — 14.7s</div>
+      </div>
+
+      <!-- ─── CHILD ROWS wrapper (left border accent runs through rows 4–9) ─── -->
+      <div style="border-left:2px solid #1f6feb;margin-left:2px;">
+
+        <!-- ─── ROW 4: child LLM Call ─── -->
+        <div style="display:flex;align-items:center;background:#111820;padding:5px 12px 5px 0;min-height:34px;border-bottom:1px solid rgba(33,38,45,0.5);">
+          <div style="width:40px;flex-shrink:0;display:flex;align-items:center;justify-content:flex-end;padding-right:6px;padding-left:24px;">
+            <span style="display:inline-block;width:7px;height:7px;border-radius:50%;background:#8957e5;flex-shrink:0;"></span>
+          </div>
+          <div style="flex:1;display:flex;flex-direction:column;gap:2px;">
+            <span style="font-size:10px;color:#8b949e;line-height:1;">llm:request</span>
+            <div style="height:20px;display:flex;align-items:center;">
+              <div style="width:5%;min-width:170px;height:20px;background:linear-gradient(90deg,#6e40c9,#8957e5);border-radius:3px;display:flex;align-items:center;padding:0 8px;box-sizing:border-box;overflow:hidden;white-space:nowrap;">
+                <span style="font-size:10px;color:#e6edf3;">Plan exploration • 800 tokens</span>
+              </div>
+            </div>
+          </div>
+          <div style="width:70px;text-align:right;padding-right:12px;font-size:10px;color:#8b949e;font-family:'SF Mono',Monaco,monospace;flex-shrink:0;">2.5s — 3.8s</div>
+        </div>
+
+        <!-- ─── ROW 5: child glob ─── -->
+        <div style="display:flex;align-items:center;background:#0d1117;padding:5px 12px 5px 0;min-height:34px;border-bottom:1px solid rgba(33,38,45,0.5);">
+          <div style="width:40px;flex-shrink:0;display:flex;align-items:center;justify-content:flex-end;padding-right:6px;padding-left:24px;">
+            <span style="display:inline-block;width:7px;height:7px;border-radius:50%;background:#f0883e;flex-shrink:0;"></span>
+          </div>
+          <div style="flex:1;display:flex;flex-direction:column;gap:2px;">
+            <span style="font-size:10px;color:#8b949e;line-height:1;">tool:glob</span>
+            <div style="height:20px;display:flex;align-items:center;">
+              <div style="width:2%;min-width:145px;height:20px;background:#b85c15;border-radius:3px;display:flex;align-items:center;padding:0 8px;box-sizing:border-box;overflow:hidden;white-space:nowrap;">
+                <span style="font-size:10px;color:#ffd9b8;">**/*.py → 23 files</span>
+              </div>
+            </div>
+          </div>
+          <div style="width:70px;text-align:right;padding-right:12px;font-size:10px;color:#8b949e;font-family:'SF Mono',Monaco,monospace;flex-shrink:0;">3.8s — 4.1s</div>
+        </div>
+
+        <!-- ─── ROW 6: child read_file ×5 — SELECTED ─── -->
+        <div style="display:flex;align-items:center;background:rgba(31,111,235,0.06);padding:5px 12px 5px 0;min-height:34px;border-bottom:1px solid rgba(33,38,45,0.5);border-right:2px solid #1f6feb;position:relative;">
+          <div style="width:40px;flex-shrink:0;display:flex;align-items:center;justify-content:flex-end;padding-right:6px;padding-left:24px;">
+            <span style="display:inline-block;width:7px;height:7px;border-radius:50%;background:#f0883e;flex-shrink:0;"></span>
+          </div>
+          <div style="flex:1;display:flex;flex-direction:column;gap:2px;">
+            <span style="font-size:10px;color:#f0883e;font-weight:600;line-height:1;">tool:read_file</span>
+            <div style="height:20px;display:flex;align-items:center;">
+              <div style="width:8%;min-width:310px;height:20px;background:linear-gradient(90deg,#b85c15,#f0883e);border-radius:3px;display:flex;align-items:center;padding:0 8px;box-sizing:border-box;overflow:hidden;white-space:nowrap;">
+                <span style="font-size:10px;color:#ffffff;font-weight:500;">auth.py, models.py, routes.py, middleware.py, tests/</span>
+              </div>
+            </div>
+          </div>
+          <div style="width:70px;text-align:right;padding-right:12px;font-size:10px;color:#f0883e;font-family:'SF Mono',Monaco,monospace;flex-shrink:0;font-weight:600;">4.1s — 7.2s</div>
+        </div>
+
+        <!-- ─── ROW 7: child grep ─── -->
+        <div style="display:flex;align-items:center;background:#111820;padding:5px 12px 5px 0;min-height:34px;border-bottom:1px solid rgba(33,38,45,0.5);">
+          <div style="width:40px;flex-shrink:0;display:flex;align-items:center;justify-content:flex-end;padding-right:6px;padding-left:24px;">
+            <span style="display:inline-block;width:7px;height:7px;border-radius:50%;background:#f0883e;flex-shrink:0;"></span>
+          </div>
+          <div style="flex:1;display:flex;flex-direction:column;gap:2px;">
+            <span style="font-size:10px;color:#8b949e;line-height:1;">tool:grep</span>
+            <div style="height:20px;display:flex;align-items:center;">
+              <div style="width:3%;min-width:175px;height:20px;background:#b85c15;border-radius:3px;display:flex;align-items:center;padding:0 8px;box-sizing:border-box;overflow:hidden;white-space:nowrap;">
+                <span style="font-size:10px;color:#ffd9b8;">authenticate → 14 matches</span>
+              </div>
+            </div>
+          </div>
+          <div style="width:70px;text-align:right;padding-right:12px;font-size:10px;color:#8b949e;font-family:'SF Mono',Monaco,monospace;flex-shrink:0;">7.2s — 8.0s</div>
+        </div>
+
+        <!-- ─── ROW 8: child LLM Response ─── -->
+        <div style="display:flex;align-items:center;background:#0d1117;padding:5px 12px 5px 0;min-height:34px;border-bottom:1px solid rgba(33,38,45,0.5);">
+          <div style="width:40px;flex-shrink:0;display:flex;align-items:center;justify-content:flex-end;padding-right:6px;padding-left:24px;">
+            <span style="display:inline-block;width:7px;height:7px;border-radius:50%;background:#8957e5;flex-shrink:0;"></span>
+          </div>
+          <div style="flex:1;display:flex;flex-direction:column;gap:2px;">
+            <span style="font-size:10px;color:#8b949e;line-height:1;">llm:response</span>
+            <div style="height:20px;display:flex;align-items:center;">
+              <div style="width:10%;min-width:195px;height:20px;background:linear-gradient(90deg,#6e40c9,#8957e5);border-radius:3px;display:flex;align-items:center;padding:0 8px;box-sizing:border-box;overflow:hidden;white-space:nowrap;">
+                <span style="font-size:10px;color:#e6edf3;">Synthesize findings • 2.1k tokens</span>
+              </div>
+            </div>
+          </div>
+          <div style="width:70px;text-align:right;padding-right:12px;font-size:10px;color:#8b949e;font-family:'SF Mono',Monaco,monospace;flex-shrink:0;">8.0s — 12.4s</div>
+        </div>
+
+        <!-- ─── ROW 9: child Return ─── -->
+        <div style="display:flex;align-items:center;background:#111820;padding:5px 12px 5px 0;min-height:34px;border-bottom:1px solid rgba(33,38,45,0.5);">
+          <div style="width:40px;flex-shrink:0;display:flex;align-items:center;justify-content:flex-end;padding-right:6px;padding-left:24px;">
+            <span style="display:inline-block;width:7px;height:7px;border-radius:50%;background:#238636;flex-shrink:0;"></span>
+          </div>
+          <div style="flex:1;display:flex;flex-direction:column;gap:2px;">
+            <span style="font-size:10px;color:#8b949e;line-height:1;">return</span>
+            <div style="height:20px;display:flex;align-items:center;">
+              <div style="width:1%;min-width:185px;height:20px;background:#1a4f2a;border-radius:3px;display:flex;align-items:center;padding:0 8px;box-sizing:border-box;overflow:hidden;white-space:nowrap;">
+                <span style="font-size:10px;color:#56d364;">Summary returned to parent</span>
+              </div>
+            </div>
+          </div>
+          <div style="width:70px;text-align:right;padding-right:12px;font-size:10px;color:#8b949e;font-family:'SF Mono',Monaco,monospace;flex-shrink:0;">12.4s</div>
+        </div>
+
+      </div><!-- end child rows wrapper -->
+
+      <!-- ─── ROW 10: delegate(zen-architect) — COLLAPSED ─── -->
+      <div style="display:flex;align-items:center;background:#0d1117;padding:5px 12px 5px 0;min-height:34px;border-bottom:1px solid rgba(33,38,45,0.5);cursor:pointer;">
+        <div style="width:40px;flex-shrink:0;display:flex;align-items:center;justify-content:space-between;padding-right:6px;padding-left:8px;">
+          <span style="font-size:10px;color:#3fb950;font-weight:700;line-height:1;">▶</span>
+          <span style="display:inline-block;width:7px;height:7px;border-radius:50%;background:#3fb950;flex-shrink:0;"></span>
+        </div>
+        <div style="flex:1;display:flex;flex-direction:column;gap:2px;">
+          <span style="font-size:10px;color:#3fb950;font-weight:600;line-height:1;">delegate</span>
+          <div style="height:20px;display:flex;align-items:center;gap:6px;">
+            <div style="width:40%;min-width:260px;height:20px;background:linear-gradient(90deg,#1a4f2a,#238636,#3fb950);border-radius:3px;display:flex;align-items:center;padding:0 8px;box-sizing:border-box;overflow:hidden;white-space:nowrap;">
+              <span style="font-size:10px;color:#ffffff;font-weight:500;">foundation:zen-architect — 18.2s</span>
+            </div>
+            <span style="background:#21262d;color:#8b949e;border-radius:8px;font-size:9px;padding:1px 6px;white-space:nowrap;flex-shrink:0;">5 events</span>
+          </div>
+        </div>
+        <div style="width:70px;text-align:right;padding-right:12px;font-size:10px;color:#3fb950;font-family:'SF Mono',Monaco,monospace;flex-shrink:0;">2.5s — 20.7s</div>
+      </div>
+
+      <!-- ─── ROW 11: LLM Call (synthesize) ─── -->
+      <div style="display:flex;align-items:center;background:#111820;padding:5px 12px 5px 0;min-height:34px;border-bottom:1px solid rgba(33,38,45,0.5);">
+        <div style="width:40px;flex-shrink:0;display:flex;align-items:center;justify-content:flex-end;padding-right:6px;">
+          <span style="display:inline-block;width:7px;height:7px;border-radius:50%;background:#8957e5;flex-shrink:0;"></span>
+        </div>
+        <div style="flex:1;display:flex;flex-direction:column;gap:2px;">
+          <span style="font-size:10px;color:#8b949e;line-height:1;">llm:request</span>
+          <div style="height:20px;display:flex;align-items:center;">
+            <div style="width:10%;min-width:215px;height:20px;background:linear-gradient(90deg,#6e40c9,#8957e5);border-radius:3px;display:flex;align-items:center;padding:0 8px;box-sizing:border-box;overflow:hidden;white-space:nowrap;">
+              <span style="font-size:10px;color:#e6edf3;">Synthesize findings — 3.1k tokens</span>
+            </div>
+          </div>
+        </div>
+        <div style="width:70px;text-align:right;padding-right:12px;font-size:10px;color:#8b949e;font-family:'SF Mono',Monaco,monospace;flex-shrink:0;">20.7s — 24.8s</div>
+      </div>
+
+      <!-- ─── ROW 12: delegate(modular-builder) — COLLAPSED ─── -->
+      <div style="display:flex;align-items:center;background:#0d1117;padding:5px 12px 5px 0;min-height:34px;border-bottom:1px solid rgba(33,38,45,0.5);cursor:pointer;">
+        <div style="width:40px;flex-shrink:0;display:flex;align-items:center;justify-content:space-between;padding-right:6px;padding-left:8px;">
+          <span style="font-size:10px;color:#f0883e;font-weight:700;line-height:1;">▶</span>
+          <span style="display:inline-block;width:7px;height:7px;border-radius:50%;background:#f0883e;flex-shrink:0;"></span>
+        </div>
+        <div style="flex:1;display:flex;flex-direction:column;gap:2px;">
+          <span style="font-size:10px;color:#f0883e;font-weight:600;line-height:1;">delegate</span>
+          <div style="height:20px;display:flex;align-items:center;gap:6px;">
+            <div style="width:35%;min-width:240px;height:20px;background:linear-gradient(90deg,#8a3a00,#b85c15,#f0883e);border-radius:3px;display:flex;align-items:center;padding:0 8px;box-sizing:border-box;overflow:hidden;white-space:nowrap;">
+              <span style="font-size:10px;color:#ffffff;font-weight:500;">foundation:modular-builder — 15.1s</span>
+            </div>
+            <span style="background:#21262d;color:#8b949e;border-radius:8px;font-size:9px;padding:1px 6px;white-space:nowrap;flex-shrink:0;">8 events</span>
+          </div>
+        </div>
+        <div style="width:70px;text-align:right;padding-right:12px;font-size:10px;color:#f0883e;font-family:'SF Mono',Monaco,monospace;flex-shrink:0;">24.8s — 39.9s</div>
+      </div>
+
+      <!-- ─── ROW 13: Assistant Response ─── -->
+      <div style="display:flex;align-items:center;background:#111820;padding:5px 12px 5px 0;min-height:34px;">
+        <div style="width:40px;flex-shrink:0;display:flex;align-items:center;justify-content:flex-end;padding-right:6px;">
+          <span style="display:inline-block;width:7px;height:7px;border-radius:50%;background:#238636;flex-shrink:0;"></span>
+        </div>
+        <div style="flex:1;display:flex;flex-direction:column;gap:2px;">
+          <span style="font-size:10px;color:#8b949e;line-height:1;">assistant</span>
+          <div style="height:20px;display:flex;align-items:center;">
+            <div style="width:6%;min-width:200px;height:20px;background:linear-gradient(90deg,#1a4f2a,#238636);border-radius:3px;display:flex;align-items:center;padding:0 8px;box-sizing:border-box;overflow:hidden;white-space:nowrap;">
+              <span style="font-size:10px;color:#56d364;font-weight:500;">Refactoring complete — 850 tokens</span>
+            </div>
+          </div>
+        </div>
+        <div style="width:70px;text-align:right;padding-right:12px;font-size:10px;color:#8b949e;font-family:'SF Mono',Monaco,monospace;flex-shrink:0;">39.9s — 42.5s</div>
+      </div>
+
+    </div><!-- end LEFT PANEL -->
+
+    <!-- ═══════════════════════════════
+         RIGHT PANEL — DETAIL INSPECTOR
+    ════════════════════════════════ -->
+    <div style="width:35%;background:#0d1117;padding:16px;overflow-y:auto;box-sizing:border-box;">
+
+      <!-- Header -->
+      <div style="display:flex;align-items:center;gap:8px;margin-bottom:4px;">
+        <span style="color:#e6edf3;font-size:14px;font-weight:700;">tool:read_file</span>
+        <span style="background:#f0883e;color:#ffffff;border-radius:4px;font-size:9px;padding:1px 6px;font-weight:700;letter-spacing:0.5px;">TOOL</span>
+      </div>
+      <div style="color:#8b949e;font-size:11px;margin-bottom:16px;">Duration: 3.1s &bull; Session: explorer (abc123)</div>
+
+      <!-- Summary section -->
+      <div style="border-top:1px solid #21262d;padding-top:14px;">
+
+        <div style="margin-bottom:10px;">
+          <div style="font-size:10px;color:#8b949e;text-transform:uppercase;letter-spacing:1px;margin-bottom:4px;">Input</div>
+          <div style="font-size:12px;color:#c9d1d9;line-height:1.5;">5 files: auth.py, models.py, routes.py, middleware.py, tests/test_auth.py</div>
+        </div>
+
+        <div style="margin-bottom:10px;">
+          <div style="font-size:10px;color:#8b949e;text-transform:uppercase;letter-spacing:1px;margin-bottom:4px;">Output</div>
+          <div style="font-size:12px;color:#c9d1d9;line-height:1.5;">Combined: 4,231 lines read (truncated in event log)</div>
+        </div>
+
+        <div style="margin-bottom:14px;">
+          <div style="font-size:10px;color:#8b949e;text-transform:uppercase;letter-spacing:1px;margin-bottom:4px;">Context</div>
+          <div style="font-size:12px;color:#c9d1d9;line-height:1.5;">Parent: <span style="color:#58a6ff;">foundation:explorer</span> &bull; Root: <span style="color:#58a6ff;">session abc123</span></div>
+        </div>
+
+      </div>
+
+      <!-- Tabs -->
+      <div style="display:flex;gap:16px;margin-bottom:10px;border-bottom:1px solid #21262d;padding-bottom:0;">
+        <span style="font-size:11px;color:#e6edf3;font-weight:600;padding-bottom:8px;border-bottom:2px solid #1f6feb;cursor:pointer;">Summary</span>
+        <span style="font-size:11px;color:#8b949e;padding-bottom:8px;border-bottom:2px solid transparent;cursor:pointer;">Raw JSON</span>
+        <span style="font-size:11px;color:#8b949e;padding-bottom:8px;border-bottom:2px solid transparent;cursor:pointer;">Context</span>
+      </div>
+
+      <!-- Event Data label -->
+      <div style="font-size:10px;color:#8b949e;text-transform:uppercase;letter-spacing:1px;margin-bottom:8px;">Event Data</div>
+
+      <!-- JSON block -->
+      <div style="background:#161b22;border-radius:6px;padding:12px;font-family:'SF Mono',Monaco,'Cascadia Code',monospace;font-size:11px;overflow-x:auto;border:1px solid #21262d;line-height:1.65;">
+        <span style="color:#e6edf3;">{</span><br>
+        &nbsp;&nbsp;<span style="color:#79c0ff;">"event"</span><span style="color:#e6edf3;">:</span> <span style="color:#3fb950;">"tool:execute"</span><span style="color:#e6edf3;">,</span><br>
+        &nbsp;&nbsp;<span style="color:#79c0ff;">"tool"</span><span style="color:#e6edf3;">:</span> <span style="color:#a5d6ff;">"read_file"</span><span style="color:#e6edf3;">,</span><br>
+        &nbsp;&nbsp;<span style="color:#79c0ff;">"session_id"</span><span style="color:#e6edf3;">:</span> <span style="color:#a5d6ff;">"abc123_foundation:explorer"</span><span style="color:#e6edf3;">,</span><br>
+        &nbsp;&nbsp;<span style="color:#79c0ff;">"parent_session_id"</span><span style="color:#e6edf3;">:</span> <span style="color:#a5d6ff;">"abc123"</span><span style="color:#e6edf3;">,</span><br>
+        &nbsp;&nbsp;<span style="color:#79c0ff;">"input"</span><span style="color:#e6edf3;">: {</span><br>
+        &nbsp;&nbsp;&nbsp;&nbsp;<span style="color:#79c0ff;">"file_path"</span><span style="color:#e6edf3;">:</span> <span style="color:#a5d6ff;">"src/auth.py"</span><br>
+        &nbsp;&nbsp;<span style="color:#e6edf3;">},</span><br>
+        &nbsp;&nbsp;<span style="color:#79c0ff;">"output"</span><span style="color:#e6edf3;">: {</span><br>
+        &nbsp;&nbsp;&nbsp;&nbsp;<span style="color:#79c0ff;">"lines_read"</span><span style="color:#e6edf3;">:</span> <span style="color:#f0883e;">847</span><span style="color:#e6edf3;">,</span><br>
+        &nbsp;&nbsp;&nbsp;&nbsp;<span style="color:#79c0ff;">"truncated"</span><span style="color:#e6edf3;">:</span> <span style="color:#f0883e;">false</span><br>
+        &nbsp;&nbsp;<span style="color:#e6edf3;">},</span><br>
+        &nbsp;&nbsp;<span style="color:#79c0ff;">"duration_ms"</span><span style="color:#e6edf3;">:</span> <span style="color:#f0883e;">3100</span><span style="color:#e6edf3;">,</span><br>
+        &nbsp;&nbsp;<span style="color:#79c0ff;">"timestamp"</span><span style="color:#e6edf3;">:</span> <span style="color:#a5d6ff;">"2026-04-15T10:23:14.521Z"</span><br>
+        <span style="color:#e6edf3;">}</span>
+      </div>
+
+    </div><!-- end RIGHT PANEL -->
+
+  </div><!-- end MAIN AREA -->
+</div><!-- end APP WINDOW -->
+
+<!-- ═══════════════════════════════════════════════════════════════
+     BOTTOM ANNOTATION CALLOUT
+════════════════════════════════════════════════════════════════ -->
+<div style="margin-top:20px;padding:16px;background:rgba(88,166,255,0.08);border:1px solid rgba(88,166,255,0.2);border-radius:8px;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;">
+  <h3 style="margin:0 0 12px 0;font-size:14px;font-weight:700;color:#58a6ff;">Child Session Correlation</h3>
+  <ul style="margin:0;padding-left:18px;color:#c9d1d9;font-size:13px;line-height:1.75;">
+    <li><code style="background:rgba(88,166,255,0.1);padding:0 4px;border-radius:3px;font-size:12px;color:#79c0ff;">delegate()</code> calls are anchor points — click <strong style="color:#e6edf3;">▶</strong> to expand the child session's events inline</li>
+    <li>One level at a time — expanding <em>explorer</em> shows its 6 events, but if any were delegations themselves, those start collapsed</li>
+    <li>The left blue border visually connects child events to their parent <code style="background:rgba(88,166,255,0.1);padding:0 4px;border-radius:3px;font-size:12px;color:#79c0ff;">delegate()</code> call</li>
+    <li>Detail panel shows session context — which agent, which parent, which root session</li>
+    <li>Collapsed agents show event count badges so you know the complexity before expanding</li>
+  </ul>
+</div>

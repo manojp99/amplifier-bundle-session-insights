@@ -1,0 +1,4 @@
+{"type":"server-started","port":54697,"host":"127.0.0.1","url_host":"localhost","url":"http://localhost:54697","screen_dir":"/Users/mpaidiparthy/repos/amplifier-session-browser/.superpowers/brainstorm/48148-1776279136/content","state_dir":"/Users/mpaidiparthy/repos/amplifier-session-browser/.superpowers/brainstorm/48148-1776279136/state"}
+{"type":"screen-added","file":"/Users/mpaidiparthy/repos/amplifier-session-browser/.superpowers/brainstorm/48148-1776279136/content/card-c-refined.html"}
+{"type":"screen-added","file":"/Users/mpaidiparthy/repos/amplifier-session-browser/.superpowers/brainstorm/48148-1776279136/content/waiting-2.html"}
+{"type":"server-stopped","reason":"idle timeout"}

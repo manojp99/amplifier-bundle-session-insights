@@ -1,0 +1,627 @@
+<!-- ── More Approaches — Content Fragment ──────────────────────────────────
+     Server wraps this in DOCTYPE / html / head / body.
+     Uses the selectable-cards framework: toggleSelect(this), .selected class.
+     All mockup visuals use inline styles; dark GitHub palette throughout.
+─────────────────────────────────────────────────────────────────────────── -->
+
+<style>
+  .cards[data-multiselect] .card:hover          { border-color: #8b949e; }
+  .cards[data-multiselect] .card.selected       { border-color: #58a6ff; box-shadow: 0 0 0 3px rgba(56,139,253,0.22); }
+  .cards[data-multiselect] .card.selected h3    { color: #58a6ff; }
+</style>
+
+<!-- ── Title ─────────────────────────────────────────────────────────────── -->
+<h2>Five More Approaches
+  <span style="color:#8b949e; font-weight:400;">(Data-Informed)</span>
+</h2>
+<p class="subtitle">These emerge from the actual
+  <code>events.jsonl</code> structure —
+  22 event types, turn boundaries, agent trees, token usage
+</p>
+
+<!-- ── Cards ─────────────────────────────────────────────────────────────── -->
+<div class="cards" data-multiselect>
+
+
+  <!-- ══════════════════════════════════════════════════════════════════════
+       CARD D — Turn-Based Accordion
+  ══════════════════════════════════════════════════════════════════════════ -->
+  <div class="card" data-choice="turns" onclick="toggleSelect(this)">
+
+    <div class="card-image" style="padding:14px; background:#0d1117;">
+
+      <!-- Turn 1 — EXPANDED -->
+      <div style="background:#161b22; border:1px solid #388bfd; border-radius:6px; margin-bottom:6px; font-family:monospace; overflow:hidden;">
+        <div style="display:flex; align-items:center; gap:8px; padding:7px 10px; background:#102030; border-bottom:1px solid rgba(56,139,253,.3);">
+          <span style="color:#58a6ff; font-size:11px; flex-shrink:0;">▼</span>
+          <span style="color:#e6edf3; font-size:11px; font-weight:700; flex-shrink:0;">Turn 1</span>
+          <span style="color:#8b949e; font-size:10px; flex:1; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">Refactor the auth module</span>
+          <span style="background:#1f3a5f; color:#58a6ff; font-size:9px; padding:1px 7px; border-radius:10px; white-space:nowrap; flex-shrink:0;">3.2k tok</span>
+        </div>
+        <!-- Event strip -->
+        <div style="padding:8px 10px 6px;">
+          <div style="display:flex; flex-wrap:wrap; align-items:center; gap:3px; margin-bottom:7px;">
+            <span style="background:#1c2f4a; border:1px solid #388bfd; border-radius:3px; padding:2px 6px; font-size:9px; color:#79c0ff;">LLM 1.2k</span>
+            <span style="color:#444; font-size:9px; margin:0 1px;">→</span>
+            <span style="background:#132a1a; border:1px solid #3fb950; border-radius:3px; padding:2px 6px; font-size:9px; color:#56d364;">todo</span>
+            <span style="background:#132a1a; border:1px solid #3fb950; border-radius:3px; padding:2px 6px; font-size:9px; color:#56d364;">memory_recall</span>
+            <span style="color:#444; font-size:9px; margin:0 1px;">→</span>
+            <span style="background:#1c2f4a; border:1px solid #388bfd; border-radius:3px; padding:2px 6px; font-size:9px; color:#79c0ff;">LLM 890</span>
+            <span style="color:#444; font-size:9px; margin:0 1px;">→</span>
+            <span style="background:#261839; border:1px solid #8957e5; border-radius:3px; padding:2px 6px; font-size:9px; color:#d2a8ff;">↪ explorer</span>
+            <span style="background:#261839; border:1px solid #8957e5; border-radius:3px; padding:2px 6px; font-size:9px; color:#d2a8ff;">↪ architect</span>
+          </div>
+          <!-- Token summary -->
+          <div style="background:#0d1117; border-radius:3px; padding:3px 8px; font-size:9px; color:#8b949e; letter-spacing:.4px;">
+            ↑ 3.2k in &nbsp;·&nbsp; ↓ 1.8k out &nbsp;·&nbsp; ⚡ 104k cache
+          </div>
+        </div>
+      </div>
+
+      <!-- Turn 2 — COLLAPSED -->
+      <div style="background:#161b22; border:1px solid #30363d; border-radius:6px; margin-bottom:6px; font-family:monospace;">
+        <div style="display:flex; align-items:center; gap:8px; padding:7px 10px;">
+          <span style="color:#444; font-size:11px; flex-shrink:0;">▶</span>
+          <span style="color:#8b949e; font-size:11px; font-weight:700; flex-shrink:0;">Turn 2</span>
+          <span style="color:#8b949e; font-size:10px; flex:1; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">Synthesize findings → delegate builder</span>
+          <span style="background:#1a2e1a; color:#56d364; font-size:9px; padding:1px 7px; border-radius:10px; white-space:nowrap; flex-shrink:0;">2.1k tok</span>
+        </div>
+      </div>
+
+      <!-- Turn 3 — COLLAPSED -->
+      <div style="background:#161b22; border:1px solid #30363d; border-radius:6px; font-family:monospace;">
+        <div style="display:flex; align-items:center; gap:8px; padding:7px 10px;">
+          <span style="color:#444; font-size:11px; flex-shrink:0;">▶</span>
+          <span style="color:#8b949e; font-size:11px; font-weight:700; flex-shrink:0;">Turn 3</span>
+          <span style="color:#8b949e; font-size:10px; flex:1; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">Present results</span>
+          <span style="background:#1a2e1a; color:#56d364; font-size:9px; padding:1px 7px; border-radius:10px; white-space:nowrap; flex-shrink:0;">890 tok</span>
+        </div>
+      </div>
+
+    </div><!-- /card-image -->
+
+    <div class="card-body">
+      <h3>D. Turn-Based Accordion</h3>
+      <p style="color:#8b949e; font-size:12px; margin-bottom:8px; font-style:italic;">Inspired by: Jupyter notebooks, Notion toggle blocks</p>
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:6px;">
+        <p style="color:#3fb950; font-size:12px; margin:0;">+ Mirrors how users think about sessions — 'what happened in each exchange'. Natural grouping. Compact overview.</p>
+        <p style="color:#f85149; font-size:12px; margin:0;">− Doesn't show agent internals (child sessions are separate turns). Weaker for timing analysis.</p>
+      </div>
+    </div>
+
+  </div><!-- /card D -->
+
+
+  <!-- ══════════════════════════════════════════════════════════════════════
+       CARD E — Sequence Diagram
+  ══════════════════════════════════════════════════════════════════════════ -->
+  <div class="card" data-choice="sequence" onclick="toggleSelect(this)">
+
+    <div class="card-image" style="padding:12px 10px; background:#0d1117;">
+      <!-- SVG sequence diagram — viewBox 400×232, all coords designed for this box -->
+      <svg width="100%" viewBox="0 0 400 232" style="display:block; overflow:visible;">
+
+        <!-- ── Actor header boxes ──────────────────────────────────────── -->
+        <rect x="5"   y="4" width="50" height="20" rx="3" fill="#1c2128" stroke="#30363d" stroke-width="1"/>
+        <text x="30"  y="17" text-anchor="middle" fill="#c9d1d9" font-size="10" font-family="monospace">User</text>
+
+        <rect x="85"  y="4" width="50" height="20" rx="3" fill="#1f3a5f" stroke="#388bfd" stroke-width="1.5"/>
+        <text x="110" y="17" text-anchor="middle" fill="#79c0ff" font-size="10" font-family="monospace">Root</text>
+
+        <rect x="163" y="4" width="58" height="20" rx="3" fill="#261839" stroke="#8957e5" stroke-width="1.5"/>
+        <text x="192" y="17" text-anchor="middle" fill="#d2a8ff" font-size="10" font-family="monospace">explorer</text>
+
+        <rect x="241" y="4" width="62" height="20" rx="3" fill="#132a1a" stroke="#3fb950" stroke-width="1.5"/>
+        <text x="272" y="17" text-anchor="middle" fill="#56d364" font-size="10" font-family="monospace">architect</text>
+
+        <rect x="328" y="4" width="54" height="20" rx="3" fill="#2e1e0a" stroke="#e3b341" stroke-width="1.5"/>
+        <text x="355" y="17" text-anchor="middle" fill="#e3b341" font-size="10" font-family="monospace">builder</text>
+
+        <!-- ── Lifelines (dashed verticals) ──────────────────────────── -->
+        <line x1="30"  y1="24" x2="30"  y2="228" stroke="#30363d" stroke-width="1" stroke-dasharray="4,3"/>
+        <line x1="110" y1="24" x2="110" y2="228" stroke="#30363d" stroke-width="1" stroke-dasharray="4,3"/>
+        <line x1="192" y1="24" x2="192" y2="228" stroke="#30363d" stroke-width="1" stroke-dasharray="4,3"/>
+        <line x1="272" y1="24" x2="272" y2="228" stroke="#30363d" stroke-width="1" stroke-dasharray="4,3"/>
+        <line x1="355" y1="24" x2="355" y2="228" stroke="#30363d" stroke-width="1" stroke-dasharray="4,3"/>
+
+        <!-- ── Activation boxes (colored rects on lifelines) ─────────── -->
+        <!-- Root: active for nearly the full session -->
+        <rect x="107" y="33" width="6" height="192" rx="1" fill="#1f3a5f" stroke="#388bfd" stroke-width="1"/>
+        <!-- explorer: spawned → returned -->
+        <rect x="189" y="72" width="6" height="62"  rx="1" fill="#261839" stroke="#8957e5" stroke-width="1"/>
+        <!-- architect: parallel with explorer -->
+        <rect x="269" y="87" width="6" height="61"  rx="1" fill="#132a1a" stroke="#3fb950" stroke-width="1"/>
+        <!-- builder: sequential after both return -->
+        <rect x="352" y="176" width="6" height="33" rx="1" fill="#2e1e0a" stroke="#e3b341" stroke-width="1"/>
+
+        <!-- ── Arrow 1: User → Root  "refactor auth" ─────────────────── -->
+        <line x1="30" y1="40" x2="107" y2="40" stroke="#79c0ff" stroke-width="1.5"/>
+        <polygon points="107,40 99,36 99,44" fill="#79c0ff"/>
+        <text x="68" y="37" text-anchor="middle" fill="#8b949e" font-size="8" font-family="monospace">refactor auth</text>
+
+        <!-- Root self-call: LLM -->
+        <rect x="117" y="49" width="32" height="14" rx="2" fill="#1f3a5f" stroke="#388bfd" stroke-width="1"/>
+        <text x="133" y="59" text-anchor="middle" fill="#79c0ff" font-size="8" font-family="monospace">LLM</text>
+
+        <!-- ── Arrow 2: Root → explorer  "delegate" ──────────────────── -->
+        <line x1="113" y1="72" x2="189" y2="72" stroke="#8957e5" stroke-width="1.5"/>
+        <polygon points="189,72 181,68 181,76" fill="#8957e5"/>
+        <text x="151" y="69" text-anchor="middle" fill="#8b949e" font-size="8" font-family="monospace">delegate</text>
+
+        <!-- ── Arrow 3: Root → architect  "delegate ∥" (parallel) ────── -->
+        <line x1="113" y1="87" x2="269" y2="87" stroke="#3fb950" stroke-width="1.5"/>
+        <polygon points="269,87 261,83 261,91" fill="#3fb950"/>
+        <text x="191" y="84" text-anchor="middle" fill="#8b949e" font-size="8" font-family="monospace">delegate ∥</text>
+
+        <!-- explorer self-tasks box -->
+        <rect x="199" y="96" width="54" height="14" rx="2" fill="#261839" stroke="#8957e5" stroke-width="1"/>
+        <text x="226" y="106" text-anchor="middle" fill="#d2a8ff" font-size="8" font-family="monospace">glob · read · LLM</text>
+
+        <!-- architect self-tasks box -->
+        <rect x="279" y="108" width="54" height="14" rx="2" fill="#132a1a" stroke="#3fb950" stroke-width="1"/>
+        <text x="306" y="118" text-anchor="middle" fill="#56d364" font-size="8" font-family="monospace">LLM · read · LLM</text>
+
+        <!-- ── Arrow 4: explorer → Root  "summary ↩"  (dashed return) ── -->
+        <line x1="189" y1="134" x2="113" y2="134" stroke="#8957e5" stroke-width="1" stroke-dasharray="3,2"/>
+        <polygon points="113,134 121,130 121,138" fill="#8957e5"/>
+        <text x="151" y="131" text-anchor="middle" fill="#8b949e" font-size="8" font-family="monospace">summary ↩</text>
+
+        <!-- ── Arrow 5: architect → Root  "design ↩"  (dashed return) ── -->
+        <line x1="269" y1="148" x2="113" y2="148" stroke="#3fb950" stroke-width="1" stroke-dasharray="3,2"/>
+        <polygon points="113,148 121,144 121,152" fill="#3fb950"/>
+        <text x="191" y="145" text-anchor="middle" fill="#8b949e" font-size="8" font-family="monospace">design ↩</text>
+
+        <!-- Root self-call: LLM synthesize -->
+        <rect x="117" y="158" width="54" height="14" rx="2" fill="#1f3a5f" stroke="#388bfd" stroke-width="1"/>
+        <text x="144" y="168" text-anchor="middle" fill="#79c0ff" font-size="8" font-family="monospace">LLM synthesize</text>
+
+        <!-- ── Arrow 6: Root → builder  "delegate" ───────────────────── -->
+        <line x1="113" y1="176" x2="352" y2="176" stroke="#e3b341" stroke-width="1.5"/>
+        <polygon points="352,176 344,172 344,180" fill="#e3b341"/>
+        <text x="232" y="173" text-anchor="middle" fill="#8b949e" font-size="8" font-family="monospace">delegate</text>
+
+        <!-- builder self-tasks box -->
+        <rect x="362" y="185" width="34" height="14" rx="2" fill="#2e1e0a" stroke="#e3b341" stroke-width="1"/>
+        <text x="379" y="195" text-anchor="middle" fill="#e3b341" font-size="7" font-family="monospace">wr·edit·pytest</text>
+
+        <!-- ── Arrow 7: builder → Root  "done ↩"  (dashed return) ────── -->
+        <line x1="352" y1="209" x2="113" y2="209" stroke="#e3b341" stroke-width="1" stroke-dasharray="3,2"/>
+        <polygon points="113,209 121,205 121,213" fill="#e3b341"/>
+        <text x="232" y="206" text-anchor="middle" fill="#8b949e" font-size="8" font-family="monospace">done ↩</text>
+
+        <!-- ── Arrow 8: Root → User  "complete" ──────────────────────── -->
+        <line x1="107" y1="222" x2="30" y2="222" stroke="#79c0ff" stroke-width="1.5"/>
+        <polygon points="30,222 38,218 38,226" fill="#79c0ff"/>
+        <text x="68" y="219" text-anchor="middle" fill="#8b949e" font-size="8" font-family="monospace">complete</text>
+
+      </svg>
+    </div><!-- /card-image -->
+
+    <div class="card-body">
+      <h3>E. Sequence Diagram</h3>
+      <p style="color:#8b949e; font-size:12px; margin-bottom:8px; font-style:italic;">Inspired by: UML sequence diagrams, distributed system traces</p>
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:6px;">
+        <p style="color:#3fb950; font-size:12px; margin:0;">+ Message flow between agents at a glance. Overlapping activations show parallelism. Natural for "who talked to whom".</p>
+        <p style="color:#f85149; font-size:12px; margin:0;">− Gets very tall for long sessions. Duration not well represented. Complex to generate dynamically.</p>
+      </div>
+    </div>
+
+  </div><!-- /card E -->
+
+
+  <!-- ══════════════════════════════════════════════════════════════════════
+       CARD F — Flame Graph
+  ══════════════════════════════════════════════════════════════════════════ -->
+  <div class="card" data-choice="flame" onclick="toggleSelect(this)">
+
+    <div class="card-image" style="padding:14px; background:#0d1117;">
+
+      <!-- Time axis label -->
+      <div style="font-family:monospace; font-size:9px; color:#444; text-align:center; margin-bottom:5px; letter-spacing:1.5px;">
+        &larr;&nbsp;&nbsp;time (45s total)&nbsp;&nbsp;&rarr;
+      </div>
+
+      <!-- Flame graph: flex column-reverse so Root appears at bottom -->
+      <div style="display:flex; flex-direction:column-reverse; gap:2px; border-radius:5px; overflow:hidden;">
+
+        <!-- Level 0 (bottom): Root session — full width -->
+        <div style="height:36px; background:#1f3a5f; border-top:2px solid #388bfd; display:flex; align-items:center; padding:0 10px;">
+          <span style="color:#79c0ff; font-size:11px; font-family:monospace; font-weight:700; white-space:nowrap;">Root Session &mdash; 45s</span>
+        </div>
+
+        <!-- Level 1 (middle): Agent bars — proportional to their durations -->
+        <div style="display:flex; gap:2px; height:34px;">
+          <!-- explorer: 12/45 = 26.7% -->
+          <div style="flex:0 0 26.6%; background:#261839; border-top:2px solid #8957e5; display:flex; align-items:center; padding:0 6px; overflow:hidden;">
+            <span style="color:#d2a8ff; font-size:10px; font-family:monospace; font-weight:600; white-space:nowrap;">explorer &mdash; 12s</span>
+          </div>
+          <!-- architect: 18/45 = 40% -->
+          <div style="flex:0 0 39.8%; background:#132a1a; border-top:2px solid #3fb950; display:flex; align-items:center; padding:0 6px; overflow:hidden;">
+            <span style="color:#56d364; font-size:10px; font-family:monospace; font-weight:600; white-space:nowrap;">architect &mdash; 18s</span>
+          </div>
+          <!-- builder: 15/45 = 33.3% — take remaining via flex:1 -->
+          <div style="flex:1; background:#2e1e0a; border-top:2px solid #e3b341; display:flex; align-items:center; padding:0 6px; overflow:hidden;">
+            <span style="color:#e3b341; font-size:10px; font-family:monospace; font-weight:600; white-space:nowrap;">builder &mdash; 15s</span>
+          </div>
+        </div>
+
+        <!-- Level 2 (top): Individual tool calls — proportional within each agent span -->
+        <div style="display:flex; height:30px; gap:1px;">
+          <!-- explorer tools: total ~26.7% of width -->
+          <div style="flex:0 0 4.4%; background:#0e1e2e; border-top:2px solid #388bfd; display:flex; align-items:center; justify-content:center; overflow:hidden;">
+            <span style="color:#4a7ea0; font-size:7px; font-family:monospace;">glob</span>
+          </div>
+          <div style="flex:0 0 9%; background:#0e1e2e; border-top:2px solid #388bfd; display:flex; align-items:center; justify-content:center; overflow:hidden;">
+            <span style="color:#4a7ea0; font-size:7px; font-family:monospace;">read×5</span>
+          </div>
+          <div style="flex:0 0 4.4%; background:#0e1e2e; border-top:2px solid #388bfd; display:flex; align-items:center; justify-content:center; overflow:hidden;">
+            <span style="color:#4a7ea0; font-size:7px; font-family:monospace;">grep</span>
+          </div>
+          <div style="flex:0 0 8.6%; background:#0e1e2e; border-top:2px solid #388bfd; display:flex; align-items:center; justify-content:center; overflow:hidden;">
+            <span style="color:#4a7ea0; font-size:7px; font-family:monospace;">LLM</span>
+          </div>
+          <!-- 0.3% spacer between explorer and architect zones -->
+          <div style="flex:0 0 0.5%; background:#0d1117;"></div>
+          <!-- architect tools: total ~40% of width -->
+          <div style="flex:0 0 17.5%; background:#0a1e10; border-top:2px solid #3fb950; display:flex; align-items:center; justify-content:center; overflow:hidden;">
+            <span style="color:#2d7040; font-size:7px; font-family:monospace;">LLM-reason</span>
+          </div>
+          <div style="flex:0 0 4.5%; background:#0a1e10; border-top:2px solid #3fb950; display:flex; align-items:center; justify-content:center; overflow:hidden;">
+            <span style="color:#2d7040; font-size:7px; font-family:monospace;">read</span>
+          </div>
+          <div style="flex:0 0 17.8%; background:#0a1e10; border-top:2px solid #3fb950; display:flex; align-items:center; justify-content:center; overflow:hidden;">
+            <span style="color:#2d7040; font-size:7px; font-family:monospace;">LLM-design</span>
+          </div>
+          <!-- 0.3% spacer between architect and builder zones -->
+          <div style="flex:0 0 0.5%; background:#0d1117;"></div>
+          <!-- builder tools: total ~33% of width -->
+          <div style="flex:0 0 6%; background:#201208; border-top:2px solid #e3b341; display:flex; align-items:center; justify-content:center; overflow:hidden;">
+            <span style="color:#806010; font-size:7px; font-family:monospace;">LLM</span>
+          </div>
+          <div style="flex:0 0 6%; background:#201208; border-top:2px solid #e3b341; display:flex; align-items:center; justify-content:center; overflow:hidden;">
+            <span style="color:#806010; font-size:7px; font-family:monospace;">write</span>
+          </div>
+          <div style="flex:0 0 5.5%; background:#201208; border-top:2px solid #e3b341; display:flex; align-items:center; justify-content:center; overflow:hidden;">
+            <span style="color:#806010; font-size:7px; font-family:monospace;">edit</span>
+          </div>
+          <div style="flex:0 0 4%; background:#201208; border-top:2px solid #e3b341; display:flex; align-items:center; justify-content:center; overflow:hidden;">
+            <span style="color:#806010; font-size:7px; font-family:monospace;">chk</span>
+          </div>
+          <div style="flex:1; background:#201208; border-top:2px solid #e3b341; display:flex; align-items:center; justify-content:center; overflow:hidden;">
+            <span style="color:#806010; font-size:7px; font-family:monospace;">pytest</span>
+          </div>
+        </div>
+
+      </div><!-- /flame flex -->
+
+      <!-- Legend -->
+      <div style="margin-top:8px; font-family:monospace; font-size:9px; color:#444; text-align:center; letter-spacing:.3px;">
+        bottom = root &nbsp;·&nbsp; upward = call depth &nbsp;·&nbsp; width = duration
+      </div>
+
+    </div><!-- /card-image -->
+
+    <div class="card-body">
+      <h3>F. Flame Graph</h3>
+      <p style="color:#8b949e; font-size:12px; margin-bottom:8px; font-style:italic;">Inspired by: Brendan Gregg flame graphs, Chrome Performance profiler</p>
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:6px;">
+        <p style="color:#3fb950; font-size:12px; margin:0;">+ Instantly shows where time is spent. Width = duration. Nesting = call depth. Great for bottleneck hunting.</p>
+        <p style="color:#f85149; font-size:12px; margin:0;">− Unfamiliar to non-performance engineers. Bottom-up stacking can confuse. Doesn't show event types.</p>
+      </div>
+    </div>
+
+  </div><!-- /card F -->
+
+
+  <!-- ══════════════════════════════════════════════════════════════════════
+       CARD G — Event Stream + Agent Sidebar
+  ══════════════════════════════════════════════════════════════════════════ -->
+  <div class="card" data-choice="stream" onclick="toggleSelect(this)">
+
+    <div class="card-image" style="padding:0; background:#0d1117; overflow:hidden;">
+      <!-- 3-panel layout: sidebar | event stream | detail -->
+      <div style="display:flex; height:226px; font-family:monospace; font-size:10px; overflow:hidden;">
+
+        <!-- LEFT: Agent tree sidebar (~21%) -->
+        <div style="width:21%; min-width:80px; border-right:1px solid #1c2128; padding:8px 5px; background:#0d1117; display:flex; flex-direction:column; overflow:hidden; flex-shrink:0;">
+          <div style="color:#555; font-size:8px; text-transform:uppercase; letter-spacing:.6px; margin-bottom:8px; padding:0 3px;">Agents</div>
+          <!-- Root (selected) -->
+          <div style="background:#102030; border:1px solid #388bfd; border-radius:4px; padding:4px 6px; margin-bottom:5px; display:flex; align-items:center; gap:4px;">
+            <span style="color:#58a6ff; font-size:8px;">●</span>
+            <span style="color:#79c0ff; font-size:9px; font-weight:700; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">Root</span>
+          </div>
+          <!-- Children -->
+          <div style="padding-left:8px; flex:1;">
+            <div style="display:flex; align-items:center; gap:3px; padding:3px 4px; margin-bottom:2px; border-radius:3px;">
+              <span style="color:#333; font-size:8px; flex-shrink:0;">├─</span>
+              <span style="color:#8957e5; font-size:8px; flex-shrink:0;">●</span>
+              <span style="color:#8b949e; font-size:8px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">explorer</span>
+            </div>
+            <div style="display:flex; align-items:center; gap:3px; padding:3px 4px; margin-bottom:2px; border-radius:3px;">
+              <span style="color:#333; font-size:8px; flex-shrink:0;">├─</span>
+              <span style="color:#3fb950; font-size:8px; flex-shrink:0;">●</span>
+              <span style="color:#8b949e; font-size:8px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">zen-architect</span>
+            </div>
+            <div style="display:flex; align-items:center; gap:3px; padding:3px 4px; border-radius:3px;">
+              <span style="color:#333; font-size:8px; flex-shrink:0;">└─</span>
+              <span style="color:#e3b341; font-size:8px; flex-shrink:0;">●</span>
+              <span style="color:#8b949e; font-size:8px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">mod-builder</span>
+            </div>
+          </div>
+          <!-- Stats -->
+          <div style="margin-top:auto; padding:5px 4px 0; border-top:1px solid #1c2128; color:#444; font-size:8px; line-height:1.7;">
+            22 events<br>3 agents<br>45s total
+          </div>
+        </div>
+
+        <!-- CENTER: Event stream (~53%) -->
+        <div style="flex:1; background:#0d1117; overflow:hidden; display:flex; flex-direction:column; min-width:0;">
+          <div style="padding:5px 8px; border-bottom:1px solid #161b22; color:#555; font-size:8px; text-transform:uppercase; letter-spacing:.5px; flex-shrink:0;">Root Session &mdash; Events</div>
+
+          <!-- prompt:submit -->
+          <div style="display:flex; align-items:center; border-left:3px solid #388bfd; margin:3px 6px 0; background:#161b22; border-radius:0 3px 3px 0; padding:3px 5px; overflow:hidden; flex-shrink:0;">
+            <span style="color:#444; font-size:8px; min-width:26px; flex-shrink:0;">0.0s</span>
+            <span style="background:#1c2f4a; color:#79c0ff; font-size:7px; padding:1px 4px; border-radius:2px; margin-right:4px; white-space:nowrap; flex-shrink:0;">prompt:submit</span>
+            <span style="color:#8b949e; font-size:8px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">"Refactor the auth module"</span>
+          </div>
+
+          <!-- llm:request -->
+          <div style="display:flex; align-items:center; border-left:3px solid #8957e5; margin:2px 6px 0; background:#161b22; border-radius:0 3px 3px 0; padding:3px 5px; overflow:hidden; flex-shrink:0;">
+            <span style="color:#444; font-size:8px; min-width:26px; flex-shrink:0;">0.3s</span>
+            <span style="background:#261839; color:#d2a8ff; font-size:7px; padding:1px 4px; border-radius:2px; margin-right:4px; white-space:nowrap; flex-shrink:0;">llm:request</span>
+            <span style="color:#8b949e; font-size:8px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">claude-opus-4 &middot; 2 msgs</span>
+          </div>
+
+          <!-- tool:pre -->
+          <div style="display:flex; align-items:center; border-left:3px solid #e3b341; margin:2px 6px 0; background:#161b22; border-radius:0 3px 3px 0; padding:3px 5px; overflow:hidden; flex-shrink:0;">
+            <span style="color:#444; font-size:8px; min-width:26px; flex-shrink:0;">2.1s</span>
+            <span style="background:#201208; color:#e3b341; font-size:7px; padding:1px 4px; border-radius:2px; margin-right:4px; white-space:nowrap; flex-shrink:0;">tool:pre</span>
+            <span style="color:#8b949e; font-size:8px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">todo &middot; create</span>
+          </div>
+
+          <!-- tool:post -->
+          <div style="display:flex; align-items:center; border-left:3px solid #e3b341; margin:2px 6px 0; background:#161b22; border-radius:0 3px 3px 0; padding:3px 5px; overflow:hidden; flex-shrink:0;">
+            <span style="color:#444; font-size:8px; min-width:26px; flex-shrink:0;">2.2s</span>
+            <span style="background:#201208; color:#e3b341; font-size:7px; padding:1px 4px; border-radius:2px; margin-right:4px; white-space:nowrap; flex-shrink:0;">tool:post</span>
+            <span style="color:#8b949e; font-size:8px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">todo &middot; 9 items created</span>
+          </div>
+
+          <!-- delegate:agent_spawned (explorer) -->
+          <div style="display:flex; align-items:center; border-left:3px solid #3fb950; margin:2px 6px 0; background:#161b22; border-radius:0 3px 3px 0; padding:3px 5px; overflow:hidden; flex-shrink:0;">
+            <span style="color:#444; font-size:8px; min-width:26px; flex-shrink:0;">4.5s</span>
+            <span style="background:#0a1e10; color:#56d364; font-size:7px; padding:1px 4px; border-radius:2px; margin-right:4px; white-space:nowrap; flex-shrink:0;">delegate:spawned</span>
+            <span style="color:#8b949e; font-size:8px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">&rarr; explorer</span>
+          </div>
+
+          <!-- delegate:agent_spawned (zen-architect) -->
+          <div style="display:flex; align-items:center; border-left:3px solid #3fb950; margin:2px 6px 0; background:#161b22; border-radius:0 3px 3px 0; padding:3px 5px; overflow:hidden; flex-shrink:0;">
+            <span style="color:#444; font-size:8px; min-width:26px; flex-shrink:0;">4.6s</span>
+            <span style="background:#0a1e10; color:#56d364; font-size:7px; padding:1px 4px; border-radius:2px; margin-right:4px; white-space:nowrap; flex-shrink:0;">delegate:spawned</span>
+            <span style="color:#8b949e; font-size:8px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">&rarr; zen-architect</span>
+          </div>
+
+          <div style="padding:4px 10px; color:#444; font-size:8px; font-style:italic; flex-shrink:0;">&#8943; 16 more events</div>
+        </div>
+
+        <!-- RIGHT: Detail panel (~26%) -->
+        <div style="width:26%; min-width:90px; border-left:1px solid #1c2128; padding:8px 7px; background:#161b22; overflow:hidden; flex-shrink:0; display:flex; flex-direction:column; gap:0;">
+          <div style="color:#3fb950; font-size:8px; font-weight:700; margin-bottom:7px; text-transform:uppercase; letter-spacing:.5px; flex-shrink:0;">delegate:spawned</div>
+
+          <div style="display:flex; gap:4px; align-items:baseline; margin-bottom:4px; flex-shrink:0;">
+            <span style="color:#444; font-size:8px; min-width:38px;">Agent</span>
+            <span style="color:#d2a8ff; font-size:9px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">explorer</span>
+          </div>
+          <div style="display:flex; gap:4px; align-items:baseline; margin-bottom:4px; flex-shrink:0;">
+            <span style="color:#444; font-size:8px; min-width:38px;">Context</span>
+            <span style="color:#8b949e; font-size:9px;">none</span>
+          </div>
+          <div style="display:flex; gap:4px; align-items:baseline; margin-bottom:4px; flex-shrink:0;">
+            <span style="color:#444; font-size:8px; min-width:38px;">Session</span>
+            <span style="color:#58a6ff; font-size:8px; font-family:monospace; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">0000&hellip;210bb</span>
+          </div>
+          <div style="display:flex; gap:4px; align-items:baseline; margin-bottom:10px; flex-shrink:0;">
+            <span style="color:#444; font-size:8px; min-width:38px;">Duration</span>
+            <span style="color:#e6edf3; font-size:9px; font-family:monospace;">12.3s</span>
+          </div>
+
+          <div style="border-top:1px solid #21262d; padding-top:7px; flex-shrink:0;">
+            <div style="display:flex; align-items:center; gap:4px; color:#444; font-size:8px;">
+              <span>&#9658;</span>
+              <span>Raw JSON</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div><!-- /card-image -->
+
+    <div class="card-body">
+      <h3>G. Event Stream + Agent Sidebar</h3>
+      <p style="color:#8b949e; font-size:12px; margin-bottom:8px; font-style:italic;">Inspired by: VS Code log viewer, Kibana, Seq</p>
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:6px;">
+        <p style="color:#3fb950; font-size:12px; margin:0;">+ Familiar log-viewer pattern. Easy to filter. Agent context always visible. Very low learning curve.</p>
+        <p style="color:#f85149; font-size:12px; margin:0;">− Flat event list within each agent — no grouping. Harder to see cross-agent relationships.</p>
+      </div>
+    </div>
+
+  </div><!-- /card G -->
+
+
+  <!-- ══════════════════════════════════════════════════════════════════════
+       CARD H — Notebook View
+  ══════════════════════════════════════════════════════════════════════════ -->
+  <div class="card" data-choice="notebook" onclick="toggleSelect(this)">
+
+    <div class="card-image" style="padding:12px; background:#0d1117;">
+      <div style="display:flex; flex-direction:column; gap:5px; font-family:monospace; font-size:10px;">
+
+        <!-- Block 1: User cell -->
+        <div style="border-left:3px solid #388bfd; background:#0c1d30; border-radius:0 4px 4px 0; padding:7px 10px;">
+          <div style="font-size:8px; color:#388bfd; text-transform:uppercase; letter-spacing:.5px; margin-bottom:3px;">User</div>
+          <div style="color:#e6edf3; font-size:10px; line-height:1.4;">"Refactor the auth module to use dependency injection"</div>
+        </div>
+
+        <!-- Block 2: Thinking (collapsed) -->
+        <div style="border-left:3px solid #333; background:#161b22; border-radius:0 4px 4px 0; padding:5px 10px;">
+          <div style="color:#555; font-size:9px; display:flex; align-items:center; gap:5px;">
+            <span style="color:#333;">&#9658;</span>
+            <span>Thinking&hellip; <span style="color:#444;">(340 tokens)</span></span>
+          </div>
+        </div>
+
+        <!-- Block 3: Tool calls -->
+        <div style="border-left:3px solid #e3b341; background:#18100a; border-radius:0 4px 4px 0; padding:7px 10px;">
+          <div style="font-size:8px; color:#e3b341; text-transform:uppercase; letter-spacing:.5px; margin-bottom:5px;">Tool Calls</div>
+          <div style="display:flex; flex-wrap:wrap; gap:4px;">
+            <span style="background:#18100a; border:1px solid #e3b341; border-radius:10px; padding:2px 8px; font-size:8px; color:#e3b341;">todo &#10003;</span>
+            <span style="background:#18100a; border:1px solid #e3b341; border-radius:10px; padding:2px 8px; font-size:8px; color:#e3b341;">memory_recall &#10003;</span>
+            <span style="background:#18100a; border:1px solid #8957e5; border-radius:10px; padding:2px 8px; font-size:8px; color:#d2a8ff;">&#8618; explorer &#8987;</span>
+            <span style="background:#18100a; border:1px solid #3fb950; border-radius:10px; padding:2px 8px; font-size:8px; color:#56d364;">&#8618; architect &#8987;</span>
+          </div>
+        </div>
+
+        <!-- Block 4: Agent result — EXPANDED -->
+        <div style="border-left:3px solid #8957e5; background:#180f24; border-radius:0 4px 4px 0; padding:7px 10px;">
+          <div style="color:#d2a8ff; font-size:9px; display:flex; align-items:center; gap:5px; margin-bottom:4px;">
+            <span>&#9660;</span>
+            <span>explorer returned <span style="color:#8b949e;">(2.1k tokens, 12s)</span></span>
+          </div>
+          <div style="color:#8b949e; font-size:8px; line-height:1.5; padding-left:14px; border-left:1px solid #333; margin-left:3px;">Found 23 files in auth/. Key dependencies: AuthService, TokenValidator, UserRepository. Current coupling is high — constructor injection pattern recommended&hellip;</div>
+        </div>
+
+        <!-- Block 5: Agent result — COLLAPSED -->
+        <div style="border-left:3px solid #3fb950; background:#0a1c10; border-radius:0 4px 4px 0; padding:5px 10px;">
+          <div style="color:#56d364; font-size:9px; display:flex; align-items:center; gap:5px;">
+            <span style="color:#1a4a1a;">&#9658;</span>
+            <span>zen-architect returned <span style="color:#8b949e;">(3.4k tokens, 18s)</span></span>
+          </div>
+        </div>
+
+        <!-- Block 6: Assistant response -->
+        <div style="background:#1a1f26; border-radius:4px; padding:7px 10px; border:1px solid #21262d;">
+          <div style="font-size:8px; color:#8b949e; text-transform:uppercase; letter-spacing:.5px; margin-bottom:3px;">Assistant</div>
+          <div style="color:#e6edf3; font-size:9px; line-height:1.5;">Based on the exploration and architectural analysis, here's the refactoring plan: introduce an <code style="background:#0d1117; padding:0 3px; border-radius:2px; color:#79c0ff;">IAuthService</code> interface, apply constructor injection throughout&hellip;</div>
+        </div>
+
+      </div>
+    </div><!-- /card-image -->
+
+    <div class="card-body">
+      <h3>H. Notebook View</h3>
+      <p style="color:#8b949e; font-size:12px; margin-bottom:8px; font-style:italic;">Inspired by: Jupyter notebooks, ChatGPT conversation view, Notion</p>
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:6px;">
+        <p style="color:#3fb950; font-size:12px; margin:0;">+ Most intuitive — reads like the actual conversation. Tool calls and agent results shown inline. Best for "what happened?"</p>
+        <p style="color:#f85149; font-size:12px; margin:0;">− Linear: parallelism and timing invisible. Deep sessions get very long. Agent internals hidden by default.</p>
+      </div>
+    </div>
+
+  </div><!-- /card H -->
+
+
+</div><!-- /cards -->
+
+
+<!-- ── Comparison Callout ─────────────────────────────────────────────────── -->
+<div style="background:#0c1e30; border:1px solid rgba(56,139,253,.25); border-radius:10px; padding:20px 24px; margin-top:8px;">
+
+  <h3 style="margin:0 0 16px; color:#79c0ff; font-size:16px; font-weight:700; font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;">
+    How these compare to the first three
+  </h3>
+
+  <div style="overflow-x:auto;">
+    <table style="width:100%; border-collapse:collapse; font-size:12px; font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;">
+      <thead>
+        <tr style="border-bottom:2px solid #30363d;">
+          <th style="text-align:left;   padding:8px 10px; color:#8b949e; font-weight:600; font-size:11px; white-space:nowrap;">Approach</th>
+          <th style="text-align:left;   padding:8px 10px; color:#8b949e; font-weight:600; font-size:11px; white-space:nowrap;">Best For</th>
+          <th style="text-align:center; padding:8px 10px; color:#8b949e; font-weight:600; font-size:11px; white-space:nowrap;">Timing</th>
+          <th style="text-align:center; padding:8px 10px; color:#8b949e; font-weight:600; font-size:11px; white-space:nowrap;">Hierarchy</th>
+          <th style="text-align:center; padding:8px 10px; color:#8b949e; font-weight:600; font-size:11px; white-space:nowrap;">Flow</th>
+          <th style="text-align:center; padding:8px 10px; color:#8b949e; font-weight:600; font-size:11px; white-space:nowrap;">Learning Curve</th>
+        </tr>
+      </thead>
+      <tbody>
+
+        <tr style="border-bottom:1px solid #21262d;">
+          <td style="padding:7px 10px; color:#c9d1d9; font-weight:600; white-space:nowrap;">A. Trace Waterfall</td>
+          <td style="padding:7px 10px; color:#8b949e;">Duration analysis</td>
+          <td style="padding:7px 10px; text-align:center; font-size:12px; letter-spacing:1px;"><span style="color:#f0c040;">●●●</span></td>
+          <td style="padding:7px 10px; text-align:center; font-size:12px; letter-spacing:1px;"><span style="color:#f0c040;">●●</span><span style="color:#30363d;">●</span></td>
+          <td style="padding:7px 10px; text-align:center; font-size:12px; letter-spacing:1px;"><span style="color:#f0c040;">●</span><span style="color:#30363d;">●●</span></td>
+          <td style="padding:7px 10px; text-align:center; color:#8b949e;">Low</td>
+        </tr>
+
+        <tr style="border-bottom:1px solid #21262d;">
+          <td style="padding:7px 10px; color:#c9d1d9; font-weight:600; white-space:nowrap;">B. Flow DAG</td>
+          <td style="padding:7px 10px; color:#8b949e;">Dependencies</td>
+          <td style="padding:7px 10px; text-align:center; font-size:12px; letter-spacing:1px;"><span style="color:#f0c040;">●</span><span style="color:#30363d;">●●</span></td>
+          <td style="padding:7px 10px; text-align:center; font-size:12px; letter-spacing:1px;"><span style="color:#f0c040;">●●</span><span style="color:#30363d;">●</span></td>
+          <td style="padding:7px 10px; text-align:center; font-size:12px; letter-spacing:1px;"><span style="color:#f0c040;">●●●</span></td>
+          <td style="padding:7px 10px; text-align:center; color:#8b949e;">Medium</td>
+        </tr>
+
+        <tr style="border-bottom:2px solid #30363d;">
+          <td style="padding:7px 10px; color:#c9d1d9; font-weight:600; white-space:nowrap;">C. Collapsible Trace</td>
+          <td style="padding:7px 10px; color:#8b949e;">General debugging</td>
+          <td style="padding:7px 10px; text-align:center; font-size:12px; letter-spacing:1px;"><span style="color:#f0c040;">●●</span><span style="color:#30363d;">●</span></td>
+          <td style="padding:7px 10px; text-align:center; font-size:12px; letter-spacing:1px;"><span style="color:#f0c040;">●●●</span></td>
+          <td style="padding:7px 10px; text-align:center; font-size:12px; letter-spacing:1px;"><span style="color:#f0c040;">●</span><span style="color:#30363d;">●●</span></td>
+          <td style="padding:7px 10px; text-align:center; color:#8b949e;">Low</td>
+        </tr>
+
+        <!-- NEW approaches — faint blue highlight to distinguish -->
+        <tr style="border-bottom:1px solid #21262d; background:rgba(56,139,253,.05);">
+          <td style="padding:7px 10px; color:#58a6ff; font-weight:600; white-space:nowrap;">D. Turn Accordion</td>
+          <td style="padding:7px 10px; color:#8b949e;">Session overview</td>
+          <td style="padding:7px 10px; text-align:center; font-size:12px; letter-spacing:1px;"><span style="color:#f0c040;">●</span><span style="color:#30363d;">●●</span></td>
+          <td style="padding:7px 10px; text-align:center; font-size:12px; letter-spacing:1px;"><span style="color:#f0c040;">●</span><span style="color:#30363d;">●●</span></td>
+          <td style="padding:7px 10px; text-align:center; font-size:12px; letter-spacing:1px;"><span style="color:#f0c040;">●●</span><span style="color:#30363d;">●</span></td>
+          <td style="padding:7px 10px; text-align:center; color:#8b949e;">Very Low</td>
+        </tr>
+
+        <tr style="border-bottom:1px solid #21262d; background:rgba(56,139,253,.05);">
+          <td style="padding:7px 10px; color:#58a6ff; font-weight:600; white-space:nowrap;">E. Sequence Diagram</td>
+          <td style="padding:7px 10px; color:#8b949e;">Agent communication</td>
+          <td style="padding:7px 10px; text-align:center; font-size:12px; letter-spacing:1px;"><span style="color:#f0c040;">●●</span><span style="color:#30363d;">●</span></td>
+          <td style="padding:7px 10px; text-align:center; font-size:12px; letter-spacing:1px;"><span style="color:#f0c040;">●●●</span></td>
+          <td style="padding:7px 10px; text-align:center; font-size:12px; letter-spacing:1px;"><span style="color:#f0c040;">●●●</span></td>
+          <td style="padding:7px 10px; text-align:center; color:#8b949e;">Medium</td>
+        </tr>
+
+        <tr style="border-bottom:1px solid #21262d; background:rgba(56,139,253,.05);">
+          <td style="padding:7px 10px; color:#58a6ff; font-weight:600; white-space:nowrap;">F. Flame Graph</td>
+          <td style="padding:7px 10px; color:#8b949e;">Bottleneck hunting</td>
+          <td style="padding:7px 10px; text-align:center; font-size:12px; letter-spacing:1px;"><span style="color:#f0c040;">●●●</span></td>
+          <td style="padding:7px 10px; text-align:center; font-size:12px; letter-spacing:1px;"><span style="color:#f0c040;">●●</span><span style="color:#30363d;">●</span></td>
+          <td style="padding:7px 10px; text-align:center; font-size:12px; letter-spacing:1px;"><span style="color:#f0c040;">●</span><span style="color:#30363d;">●●</span></td>
+          <td style="padding:7px 10px; text-align:center; color:#8b949e;">High</td>
+        </tr>
+
+        <tr style="border-bottom:1px solid #21262d; background:rgba(56,139,253,.05);">
+          <td style="padding:7px 10px; color:#58a6ff; font-weight:600; white-space:nowrap;">G. Stream + Sidebar</td>
+          <td style="padding:7px 10px; color:#8b949e;">Event inspection</td>
+          <td style="padding:7px 10px; text-align:center; font-size:12px; letter-spacing:1px;"><span style="color:#f0c040;">●</span><span style="color:#30363d;">●●</span></td>
+          <td style="padding:7px 10px; text-align:center; font-size:12px; letter-spacing:1px;"><span style="color:#f0c040;">●●</span><span style="color:#30363d;">●</span></td>
+          <td style="padding:7px 10px; text-align:center; font-size:12px; letter-spacing:1px;"><span style="color:#f0c040;">●</span><span style="color:#30363d;">●●</span></td>
+          <td style="padding:7px 10px; text-align:center; color:#8b949e;">Very Low</td>
+        </tr>
+
+        <tr style="background:rgba(56,139,253,.05);">
+          <td style="padding:7px 10px; color:#58a6ff; font-weight:600; white-space:nowrap;">H. Notebook View</td>
+          <td style="padding:7px 10px; color:#8b949e;">Understanding what happened</td>
+          <td style="padding:7px 10px; text-align:center; font-size:12px; letter-spacing:1px;"><span style="color:#f0c040;">●</span><span style="color:#30363d;">●●</span></td>
+          <td style="padding:7px 10px; text-align:center; font-size:12px; letter-spacing:1px;"><span style="color:#f0c040;">●</span><span style="color:#30363d;">●●</span></td>
+          <td style="padding:7px 10px; text-align:center; font-size:12px; letter-spacing:1px;"><span style="color:#f0c040;">●●●</span></td>
+          <td style="padding:7px 10px; text-align:center; color:#8b949e;">Very Low</td>
+        </tr>
+
+      </tbody>
+    </table>
+  </div>
+
+  <p style="margin:16px 0 0; color:#8b949e; font-size:12px; font-style:italic; font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif; line-height:1.6;">
+    These aren't mutually exclusive &mdash; the best viewer would likely have 2&ndash;3 of these as switchable tabs.
+    Click the ones that resonate most.
+  </p>
+
+</div><!-- /comparison callout -->

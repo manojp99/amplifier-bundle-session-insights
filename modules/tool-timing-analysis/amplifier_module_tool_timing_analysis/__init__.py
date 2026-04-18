@@ -1,5 +1,6 @@
 """Amplifier tool module for session timing analysis."""
 
+import json
 import logging
 from typing import Any
 
@@ -105,7 +106,10 @@ class TimingAnalysisTool:
                 max_depth=max_depth,
             )
 
-            return ToolResult(success=True, output=result)
+            return ToolResult(
+                success=True,
+                output=json.dumps(result, separators=(",", ": ")),
+            )
 
         except FileNotFoundError as e:
             return ToolResult(success=False, output=str(e))

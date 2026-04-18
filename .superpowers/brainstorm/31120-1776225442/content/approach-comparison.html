@@ -1,0 +1,230 @@
+<h2>Three Approaches to Session Visualization</h2>
+<p class="subtitle">Same session data, different lenses. Click the one that feels most useful for debugging.</p>
+
+<div class="cards">
+
+  <!-- CARD A: Trace Waterfall -->
+  <div class="card" data-choice="waterfall" onclick="toggleSelect(this)">
+    <div class="card-image" style="padding: 16px; background: #0d1117;">
+
+      <!-- Waterfall mockup: nested horizontal bars -->
+      <div style="font-family: monospace; font-size: 10px; line-height: 1.2;">
+
+        <!-- Root bar -->
+        <div style="position: relative; margin-bottom: 4px;">
+          <div style="background: #1f6feb; border-radius: 3px; height: 22px; display: flex; align-items: center; padding: 0 8px; color: white; font-size: 10px;">
+            Root Session <span style="margin-left: auto; opacity: 0.7;">45s</span>
+          </div>
+        </div>
+
+        <!-- Explorer bar (indented, partial width) -->
+        <div style="margin-left: 20px; margin-bottom: 3px; display: flex; gap: 4px;">
+          <div style="width: 30%; background: #8957e5; border-radius: 3px; height: 18px; display: flex; align-items: center; padding: 0 6px; color: white; font-size: 9px;">
+            explorer <span style="margin-left: auto; opacity: 0.7;">12s</span>
+          </div>
+        </div>
+
+        <!-- Explorer children (double indented) -->
+        <div style="margin-left: 40px; margin-bottom: 2px; display: flex; gap: 3px;">
+          <div style="width: 12%; background: #f0883e; border-radius: 2px; height: 14px; display: flex; align-items: center; justify-content: center; color: white; font-size: 8px;">glob</div>
+          <div style="width: 20%; background: #f0883e; border-radius: 2px; height: 14px; display: flex; align-items: center; justify-content: center; color: white; font-size: 8px;">read ×5</div>
+          <div style="width: 18%; background: #8957e5; border-radius: 2px; height: 14px; display: flex; align-items: center; justify-content: center; color: white; font-size: 8px;">LLM</div>
+        </div>
+
+        <!-- Architect bar (indented, offset right, partial width) -->
+        <div style="margin-left: 20px; margin-bottom: 3px; display: flex;">
+          <div style="width: 22%; flex-shrink: 0;"></div>
+          <div style="width: 42%; background: #3fb950; border-radius: 3px; height: 18px; display: flex; align-items: center; padding: 0 6px; color: white; font-size: 9px;">
+            zen-architect <span style="margin-left: auto; opacity: 0.7;">18s</span>
+          </div>
+        </div>
+
+        <!-- Architect children -->
+        <div style="margin-left: 40px; margin-bottom: 2px; display: flex;">
+          <div style="width: 22%; flex-shrink: 0;"></div>
+          <div style="display: flex; gap: 3px;">
+            <div style="width: 60px; background: #3fb950; border-radius: 2px; height: 14px; display: flex; align-items: center; justify-content: center; color: white; font-size: 8px;">LLM reason</div>
+            <div style="width: 40px; background: #f0883e; border-radius: 2px; height: 14px; display: flex; align-items: center; justify-content: center; color: white; font-size: 8px;">read</div>
+            <div style="width: 70px; background: #3fb950; border-radius: 2px; height: 14px; display: flex; align-items: center; justify-content: center; color: white; font-size: 8px;">LLM design</div>
+          </div>
+        </div>
+
+        <!-- Builder bar (indented, offset further right) -->
+        <div style="margin-left: 20px; margin-bottom: 3px; display: flex;">
+          <div style="width: 58%; flex-shrink: 0;"></div>
+          <div style="width: 38%; background: #f0883e; border-radius: 3px; height: 18px; display: flex; align-items: center; padding: 0 6px; color: white; font-size: 9px;">
+            modular-builder <span style="margin-left: auto; opacity: 0.7;">15s</span>
+          </div>
+        </div>
+
+        <!-- Builder children -->
+        <div style="margin-left: 40px; margin-bottom: 2px; display: flex;">
+          <div style="width: 58%; flex-shrink: 0;"></div>
+          <div style="display: flex; gap: 3px;">
+            <div style="width: 35px; background: #f0883e; border-radius: 2px; height: 14px; display: flex; align-items: center; justify-content: center; color: white; font-size: 8px;">write</div>
+            <div style="width: 30px; background: #f0883e; border-radius: 2px; height: 14px; display: flex; align-items: center; justify-content: center; color: white; font-size: 8px;">edit</div>
+            <div style="width: 45px; background: #f0883e; border-radius: 2px; height: 14px; display: flex; align-items: center; justify-content: center; color: white; font-size: 8px;">pytest</div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+    <div class="card-body">
+      <h3>A. Trace Waterfall</h3>
+      <p style="color: #8b949e; font-size: 12px; margin-bottom: 8px;">Like Jaeger / Zipkin / OpenTelemetry</p>
+      <p style="color: #3fb950; font-size: 12px;">+ Natural nesting shows parent-child. Duration instantly visible. Familiar pattern.</p>
+      <p style="color: #f85149; font-size: 12px;">- Gets tall with deep nesting. Doesn't show data flow between steps.</p>
+    </div>
+  </div>
+
+  <!-- CARD B: Flow DAG -->
+  <div class="card" data-choice="dag" onclick="toggleSelect(this)">
+    <div class="card-image" style="padding: 16px; background: #0d1117;">
+
+      <!-- DAG mockup: nodes and arrows showing flow -->
+      <div style="font-family: monospace; font-size: 9px; display: flex; flex-direction: column; gap: 8px; align-items: center;">
+
+        <!-- Row 1: User → LLM Plan -->
+        <div style="display: flex; align-items: center; gap: 6px;">
+          <div style="background: #238636; border-radius: 4px; padding: 4px 10px; color: white; font-size: 9px; white-space: nowrap;">User Msg</div>
+          <span style="color: #8b949e;">→</span>
+          <div style="background: #8957e5; border-radius: 4px; padding: 4px 10px; color: white; font-size: 9px; white-space: nowrap;">LLM Plan</div>
+          <span style="color: #8b949e;">→</span>
+          <span style="color: #8b949e; font-size: 16px;">⑂</span>
+        </div>
+
+        <!-- Row 2: Parallel branch -->
+        <div style="display: flex; gap: 12px; align-items: flex-start;">
+          <!-- Explorer path -->
+          <div style="display: flex; flex-direction: column; align-items: center; gap: 4px; border: 1px dashed #30363d; border-radius: 6px; padding: 6px 8px;">
+            <div style="background: #1f6feb; border-radius: 4px; padding: 3px 8px; color: white; font-size: 9px;">explorer</div>
+            <div style="display: flex; gap: 3px;">
+              <div style="background: #f0883e; border-radius: 2px; padding: 2px 5px; color: white; font-size: 8px;">glob</div>
+              <div style="background: #f0883e; border-radius: 2px; padding: 2px 5px; color: white; font-size: 8px;">read</div>
+              <div style="background: #f0883e; border-radius: 2px; padding: 2px 5px; color: white; font-size: 8px;">grep</div>
+            </div>
+          </div>
+          <!-- Architect path -->
+          <div style="display: flex; flex-direction: column; align-items: center; gap: 4px; border: 1px dashed #30363d; border-radius: 6px; padding: 6px 8px;">
+            <div style="background: #1f6feb; border-radius: 4px; padding: 3px 8px; color: white; font-size: 9px;">architect</div>
+            <div style="display: flex; gap: 3px;">
+              <div style="background: #8957e5; border-radius: 2px; padding: 2px 5px; color: white; font-size: 8px;">reason</div>
+              <div style="background: #8957e5; border-radius: 2px; padding: 2px 5px; color: white; font-size: 8px;">design</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Row 3: Merge → Synthesize → Builder → Done -->
+        <div style="display: flex; align-items: center; gap: 6px;">
+          <span style="color: #8b949e; font-size: 16px; transform: scaleX(-1);">⑂</span>
+          <span style="color: #8b949e;">→</span>
+          <div style="background: #8957e5; border-radius: 4px; padding: 4px 10px; color: white; font-size: 9px; white-space: nowrap;">LLM Synth</div>
+          <span style="color: #8b949e;">→</span>
+          <div style="border: 1px dashed #30363d; border-radius: 6px; padding: 4px 6px; display: flex; align-items: center; gap: 3px;">
+            <div style="background: #1f6feb; border-radius: 4px; padding: 3px 8px; color: white; font-size: 9px;">builder</div>
+            <div style="background: #f0883e; border-radius: 2px; padding: 2px 4px; color: white; font-size: 7px;">×6</div>
+          </div>
+          <span style="color: #8b949e;">→</span>
+          <div style="background: #238636; border-radius: 4px; padding: 4px 10px; color: white; font-size: 9px;">Done</div>
+        </div>
+
+      </div>
+    </div>
+    <div class="card-body">
+      <h3>B. Flow DAG</h3>
+      <p style="color: #8b949e; font-size: 12px; margin-bottom: 8px;">Like GitHub Actions / Airflow / CI pipelines</p>
+      <p style="color: #3fb950; font-size: 12px;">+ Shows data flow and dependencies. Parallel paths obvious. Great for "why".</p>
+      <p style="color: #f85149; font-size: 12px;">- Layout complex with many nodes. Doesn't show duration. Harder to implement.</p>
+    </div>
+  </div>
+
+  <!-- CARD C: Hybrid Waterfall + Detail -->
+  <div class="card" data-choice="hybrid" onclick="toggleSelect(this)">
+    <div class="card-image" style="padding: 16px; background: #0d1117;">
+
+      <!-- Hybrid mockup: waterfall with collapse/expand + detail panel -->
+      <div style="display: flex; gap: 8px; font-family: monospace; font-size: 10px;">
+
+        <!-- Left: collapsible waterfall -->
+        <div style="flex: 1; min-width: 0;">
+          <!-- Root (full width) -->
+          <div style="background: #1f6feb; border-radius: 3px; height: 22px; display: flex; align-items: center; padding: 0 8px; color: white; font-size: 10px; margin-bottom: 4px;">
+            Root Session <span style="margin-left: auto; opacity: 0.7;">45s</span>
+          </div>
+
+          <!-- Explorer EXPANDED -->
+          <div style="margin-left: 16px; margin-bottom: 3px;">
+            <div style="background: #8957e5; border-radius: 3px; height: 20px; display: flex; align-items: center; padding: 0 6px; color: white; font-size: 9px; margin-bottom: 3px;">
+              <span style="margin-right: 4px;">▼</span> explorer <span style="margin-left: auto; opacity: 0.7;">12s</span>
+            </div>
+            <!-- Children shown -->
+            <div style="margin-left: 16px; display: flex; flex-direction: column; gap: 2px;">
+              <div style="background: #f0883e; border-radius: 2px; height: 16px; display: flex; align-items: center; padding: 0 6px; color: white; font-size: 8px; width: 40%; border: 1px solid #f0883e; box-shadow: 0 0 0 1px #58a6ff;">
+                glob(**/*.py) → 23 files
+              </div>
+              <div style="background: #f0883e; border-radius: 2px; height: 16px; display: flex; align-items: center; padding: 0 6px; color: white; font-size: 8px; width: 65%;">read_file × 5</div>
+              <div style="background: #f0883e; border-radius: 2px; height: 16px; display: flex; align-items: center; padding: 0 6px; color: white; font-size: 8px; width: 35%;">grep(authenticate)</div>
+              <div style="background: #8957e5; border-radius: 2px; height: 16px; display: flex; align-items: center; padding: 0 6px; color: white; font-size: 8px; width: 50%;">LLM synthesize</div>
+            </div>
+          </div>
+
+          <!-- Architect COLLAPSED -->
+          <div style="margin-left: 16px; margin-bottom: 3px;">
+            <div style="background: #3fb950; border-radius: 3px; height: 20px; display: flex; align-items: center; padding: 0 6px; color: white; font-size: 9px;">
+              <span style="margin-right: 4px;">▶</span> zen-architect <span style="margin-left: auto; opacity: 0.7;">18s</span>
+              <span style="background: rgba(255,255,255,0.15); border-radius: 8px; padding: 0 6px; margin-left: 6px; font-size: 8px;">4 events</span>
+            </div>
+          </div>
+
+          <!-- Builder COLLAPSED -->
+          <div style="margin-left: 16px; margin-bottom: 3px;">
+            <div style="background: #f0883e; border-radius: 3px; height: 20px; display: flex; align-items: center; padding: 0 6px; color: white; font-size: 9px;">
+              <span style="margin-right: 4px;">▶</span> modular-builder <span style="margin-left: auto; opacity: 0.7;">15s</span>
+              <span style="background: rgba(255,255,255,0.15); border-radius: 8px; padding: 0 6px; margin-left: 6px; font-size: 8px;">7 events</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: detail panel -->
+        <div style="width: 38%; background: #161b22; border-radius: 6px; padding: 10px; border: 1px solid #30363d; flex-shrink: 0;">
+          <div style="color: #58a6ff; font-size: 10px; font-weight: 600; margin-bottom: 6px; border-bottom: 1px solid #21262d; padding-bottom: 4px;">
+            Event Detail
+          </div>
+          <div style="color: #f0883e; font-size: 9px; margin-bottom: 4px;">tool:execute — glob</div>
+          <div style="color: #8b949e; font-size: 9px; line-height: 1.5;">
+            <div style="display: flex; justify-content: space-between;"><span>Pattern:</span> <span style="color: #e6edf3;">**/*.py</span></div>
+            <div style="display: flex; justify-content: space-between;"><span>Results:</span> <span style="color: #e6edf3;">23 files</span></div>
+            <div style="display: flex; justify-content: space-between;"><span>Duration:</span> <span style="color: #e6edf3;">0.3s</span></div>
+            <div style="display: flex; justify-content: space-between;"><span>Agent:</span> <span style="color: #e6edf3;">explorer</span></div>
+          </div>
+          <div style="margin-top: 8px; padding-top: 6px; border-top: 1px solid #21262d;">
+            <div style="color: #8b949e; font-size: 9px; margin-bottom: 3px;">Output preview:</div>
+            <div style="background: #0d1117; border-radius: 3px; padding: 6px; color: #7ee787; font-size: 8px; font-family: monospace; line-height: 1.4;">
+              src/auth.py<br>
+              src/models/user.py<br>
+              src/routes/login.py<br>
+              src/middleware/jwt.py<br>
+              <span style="color: #8b949e;">... +19 more</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+    <div class="card-body">
+      <h3>C. Collapsible Trace + Detail Panel</h3>
+      <p style="color: #8b949e; font-size: 12px; margin-bottom: 8px;">Like Chrome DevTools (Performance tab) / Perfetto</p>
+      <p style="color: #3fb950; font-size: 12px;">+ Best of both: nesting clear, detail on demand. Collapse manages complexity. Proven UX.</p>
+      <p style="color: #f85149; font-size: 12px;">- More complex to build. Still time-oriented (data flow less visible).</p>
+    </div>
+  </div>
+
+</div>
+
+<!-- Recommendation -->
+<div style="margin-top: 24px; padding: 16px; background: rgba(88, 166, 255, 0.08); border: 1px solid rgba(88, 166, 255, 0.2); border-radius: 8px;">
+  <h3 style="margin: 0 0 8px 0; color: #58a6ff; font-size: 14px;">My recommendation: C (Collapsible Trace + Detail)</h3>
+  <p style="margin: 0; color: #c9d1d9; font-size: 13px; line-height: 1.6;">
+    The collapse/expand pattern handles deep agent trees without overwhelming you. The detail panel shows raw event data without losing context. And you can always add a DAG view (B) later as a secondary visualization — but the waterfall-with-detail is the strongest primary view for debugging.
+  </p>
+</div>

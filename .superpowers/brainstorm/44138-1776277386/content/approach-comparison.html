@@ -1,0 +1,445 @@
+<script>
+function toggleSelect(card) {
+  var isSelected = card.style.outline !== '';
+  document.querySelectorAll('[data-choice]').forEach(function(c) {
+    c.style.outline = '';
+    c.style.boxShadow = '';
+    c.style.borderColor = '#30363d';
+  });
+  if (!isSelected) {
+    card.style.outline = '2px solid #58a6ff';
+    card.style.boxShadow = '0 0 0 4px rgba(88,166,255,0.15)';
+    card.style.borderColor = '#58a6ff';
+  }
+}
+</script>
+
+<div class="cards" style="display:flex; flex-direction:column; gap:22px; font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif;">
+
+  <!-- ═══════════════════════════════════════════════════════
+       CARD A — Trace Waterfall
+  ═══════════════════════════════════════════════════════ -->
+  <div class="card" data-choice="waterfall" onclick="toggleSelect(this)"
+       onmouseover="if(!this.style.outline)this.style.borderColor='#484f58'"
+       onmouseout="if(!this.style.outline)this.style.borderColor='#30363d'"
+       style="background:#0d1117; border:1px solid #30363d; border-radius:12px; cursor:pointer; overflow:hidden; transition:border-color 0.12s; user-select:none;">
+
+    <!-- Header -->
+    <div style="padding:15px 20px 12px; border-bottom:1px solid #21262d; display:flex; align-items:center; gap:12px;">
+      <div style="width:30px; height:30px; border-radius:50%; background:rgba(31,111,235,0.15); border:1px solid rgba(31,111,235,0.4); display:flex; align-items:center; justify-content:center; flex-shrink:0;">
+        <span style="color:#58a6ff; font-size:13px; font-weight:700; font-family:monospace;">A</span>
+      </div>
+      <div>
+        <div style="font-size:14px; font-weight:600; color:#e6edf3; line-height:1.3;">Trace Waterfall</div>
+        <div style="font-size:11px; color:#8b949e; margin-top:2px;">Horizontal time bars · nesting via indentation · Jaeger-style</div>
+      </div>
+    </div>
+
+    <!-- Mockup -->
+    <div style="padding:14px 20px 10px;">
+      <div style="background:#161b22; border-radius:8px; padding:12px 12px 14px; border:1px solid #21262d;">
+
+        <!-- Time ruler -->
+        <div style="display:flex; justify-content:space-between; margin-bottom:7px; padding:0 2px;">
+          <span style="color:#3d444d; font-size:8px; font-family:monospace;">0s</span>
+          <span style="color:#3d444d; font-size:8px; font-family:monospace;">15s</span>
+          <span style="color:#3d444d; font-size:8px; font-family:monospace;">30s</span>
+          <span style="color:#3d444d; font-size:8px; font-family:monospace;">45s</span>
+        </div>
+
+        <!-- Row 1: Root session — full width -->
+        <div style="margin-bottom:4px;">
+          <div style="width:100%; height:24px; background:#1f6feb; border-radius:3px; display:flex; align-items:center; padding:0 10px; box-sizing:border-box; position:relative;">
+            <span style="color:rgba(255,255,255,0.92); font-size:10px; font-family:monospace; white-space:nowrap;">● Root Session — 45s</span>
+          </div>
+        </div>
+
+        <!-- Row 2: explorer + architect side-by-side (indented 24px) -->
+        <div style="margin-bottom:4px; padding-left:24px;">
+          <div style="display:flex; align-items:center; gap:9px;">
+            <div style="width:27%; height:24px; background:#8957e5; border-radius:3px; display:flex; align-items:center; padding:0 8px; box-sizing:border-box; flex-shrink:0;">
+              <span style="color:rgba(255,255,255,0.92); font-size:10px; font-family:monospace; white-space:nowrap;">explorer — 12s</span>
+            </div>
+            <div style="width:39%; height:24px; background:#3fb950; border-radius:3px; display:flex; align-items:center; padding:0 8px; box-sizing:border-box; flex-shrink:0;">
+              <span style="color:rgba(255,255,255,0.92); font-size:10px; font-family:monospace; white-space:nowrap;">architect — 18s</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Row 3: explorer sub-tools (indented 48px) -->
+        <div style="margin-bottom:4px; padding-left:48px;">
+          <div style="display:flex; align-items:center; gap:3px;">
+            <div style="height:16px; background:#f0883e; border-radius:3px; padding:0 6px; display:flex; align-items:center; flex-shrink:0;">
+              <span style="color:rgba(255,255,255,0.88); font-size:9px; font-family:monospace; white-space:nowrap;">glob 0.3s</span>
+            </div>
+            <div style="height:16px; background:#f0883e; border-radius:3px; padding:0 6px; width:54px; display:flex; align-items:center; flex-shrink:0; box-sizing:border-box;">
+              <span style="color:rgba(255,255,255,0.88); font-size:9px; font-family:monospace; white-space:nowrap;">read 2s</span>
+            </div>
+            <div style="height:16px; background:#f0883e; border-radius:3px; padding:0 6px; display:flex; align-items:center; flex-shrink:0;">
+              <span style="color:rgba(255,255,255,0.88); font-size:9px; font-family:monospace; white-space:nowrap;">grep 0.5s</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Row 4: architect sub-tools (indented 48px) -->
+        <div style="margin-bottom:4px; padding-left:48px;">
+          <div style="display:flex; align-items:center; gap:3px;">
+            <div style="height:16px; background:#8957e5; border-radius:3px; padding:0 6px; width:98px; display:flex; align-items:center; flex-shrink:0; box-sizing:border-box;">
+              <span style="color:rgba(255,255,255,0.88); font-size:9px; font-family:monospace; white-space:nowrap; overflow:hidden;">LLM reasoning 6s</span>
+            </div>
+            <div style="height:16px; background:#8957e5; border-radius:3px; padding:0 6px; width:118px; display:flex; align-items:center; flex-shrink:0; box-sizing:border-box;">
+              <span style="color:rgba(255,255,255,0.88); font-size:9px; font-family:monospace; white-space:nowrap; overflow:hidden;">LLM design 8s</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Row 5: builder — offset to ~40% (after parallel section) -->
+        <div style="margin-bottom:4px; padding-left:24px; display:flex; align-items:center;">
+          <div style="flex:0 0 40%; min-width:0;"></div>
+          <div style="width:33%; height:24px; background:#f0883e; border-radius:3px; display:flex; align-items:center; padding:0 8px; box-sizing:border-box; flex-shrink:0;">
+            <span style="color:rgba(255,255,255,0.92); font-size:10px; font-family:monospace; white-space:nowrap;">builder — 15s</span>
+          </div>
+        </div>
+
+        <!-- Row 6: builder sub-tools (indented 48px, aligned with builder start) -->
+        <div style="padding-left:48px; display:flex; align-items:center;">
+          <div style="flex:0 0 38%; min-width:0;"></div>
+          <div style="display:flex; align-items:center; gap:3px;">
+            <div style="height:16px; background:#f0883e; border-radius:3px; padding:0 6px; display:flex; align-items:center; flex-shrink:0;">
+              <span style="color:rgba(255,255,255,0.88); font-size:9px; font-family:monospace; white-space:nowrap;">write</span>
+            </div>
+            <div style="height:16px; background:#f0883e; border-radius:3px; padding:0 6px; width:42px; display:flex; align-items:center; flex-shrink:0; box-sizing:border-box;">
+              <span style="color:rgba(255,255,255,0.88); font-size:9px; font-family:monospace; white-space:nowrap;">edit</span>
+            </div>
+            <div style="height:16px; background:#f0883e; border-radius:3px; padding:0 6px; display:flex; align-items:center; flex-shrink:0;">
+              <span style="color:rgba(255,255,255,0.88); font-size:9px; font-family:monospace; white-space:nowrap;">pytest</span>
+            </div>
+          </div>
+        </div>
+
+      </div><!-- /mockup dark box -->
+    </div><!-- /mockup padding -->
+
+    <!-- Card body -->
+    <div class="card-body" style="padding:0 20px 18px;">
+      <div style="color:#484f58; font-size:10px; margin-bottom:9px; font-style:italic;">Inspired by: Jaeger, Zipkin, OpenTelemetry</div>
+      <div style="display:flex; flex-direction:column; gap:5px;">
+        <div style="font-size:12px; line-height:1.55;">
+          <span style="color:#3fb950; font-weight:600;">✓ </span>
+          <span style="color:#3fb950; font-weight:500;">Natural nesting shows parent-child.</span>
+          <span style="color:#8b949e;"> Duration instantly visible. Familiar pattern.</span>
+        </div>
+        <div style="font-size:12px; line-height:1.55;">
+          <span style="color:#f0883e; font-weight:600;">✗ </span>
+          <span style="color:#f0883e; font-weight:500;">Gets tall with deep nesting.</span>
+          <span style="color:#8b949e;"> Doesn't show data flow between steps.</span>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /Card A -->
+
+
+  <!-- ═══════════════════════════════════════════════════════
+       CARD B — Flow DAG
+  ═══════════════════════════════════════════════════════ -->
+  <div class="card" data-choice="dag" onclick="toggleSelect(this)"
+       onmouseover="if(!this.style.outline)this.style.borderColor='#484f58'"
+       onmouseout="if(!this.style.outline)this.style.borderColor='#30363d'"
+       style="background:#0d1117; border:1px solid #30363d; border-radius:12px; cursor:pointer; overflow:hidden; transition:border-color 0.12s; user-select:none;">
+
+    <!-- Header -->
+    <div style="padding:15px 20px 12px; border-bottom:1px solid #21262d; display:flex; align-items:center; gap:12px;">
+      <div style="width:30px; height:30px; border-radius:50%; background:rgba(137,87,229,0.15); border:1px solid rgba(137,87,229,0.4); display:flex; align-items:center; justify-content:center; flex-shrink:0;">
+        <span style="color:#a371f7; font-size:13px; font-weight:700; font-family:monospace;">B</span>
+      </div>
+      <div>
+        <div style="font-size:14px; font-weight:600; color:#e6edf3; line-height:1.3;">Flow DAG</div>
+        <div style="font-size:11px; color:#8b949e; margin-top:2px;">Directed graph · data flow + dependencies · fork/merge visible</div>
+      </div>
+    </div>
+
+    <!-- Mockup -->
+    <div style="padding:14px 20px 10px;">
+      <div style="background:#161b22; border-radius:8px; padding:13px 13px 14px; border:1px solid #21262d;">
+
+        <!-- Legend -->
+        <div style="display:flex; gap:12px; margin-bottom:11px; flex-wrap:wrap; padding-bottom:9px; border-bottom:1px solid #21262d;">
+          <div style="display:flex; align-items:center; gap:5px;">
+            <div style="width:9px; height:9px; border-radius:50%; background:#238636; flex-shrink:0;"></div>
+            <span style="color:#6e7681; font-size:9px; font-family:monospace;">user / output</span>
+          </div>
+          <div style="display:flex; align-items:center; gap:5px;">
+            <div style="width:9px; height:9px; border-radius:50%; background:#8957e5; flex-shrink:0;"></div>
+            <span style="color:#6e7681; font-size:9px; font-family:monospace;">LLM call</span>
+          </div>
+          <div style="display:flex; align-items:center; gap:5px;">
+            <div style="width:9px; height:9px; border-radius:50%; background:#f0883e; flex-shrink:0;"></div>
+            <span style="color:#6e7681; font-size:9px; font-family:monospace;">tool</span>
+          </div>
+          <div style="display:flex; align-items:center; gap:5px;">
+            <div style="width:9px; height:9px; border-radius:50%; background:#1f6feb; flex-shrink:0;"></div>
+            <span style="color:#6e7681; font-size:9px; font-family:monospace;">sub-agent</span>
+          </div>
+        </div>
+
+        <!-- Row 1: pre-fork -->
+        <div style="display:flex; align-items:center; gap:5px; margin-bottom:8px; flex-wrap:nowrap;">
+          <span style="display:inline-flex; align-items:center; padding:3px 10px; border-radius:12px; background:#238636; font-size:10px; color:white; font-family:monospace; white-space:nowrap; flex-shrink:0;">User</span>
+          <span style="color:#8b949e; font-size:12px; flex-shrink:0; line-height:1;">→</span>
+          <span style="display:inline-flex; align-items:center; padding:3px 10px; border-radius:12px; background:#8957e5; font-size:10px; color:white; font-family:monospace; white-space:nowrap; flex-shrink:0;">LLM Plan</span>
+          <span style="color:#8b949e; font-size:12px; flex-shrink:0; line-height:1;">→</span>
+          <span style="display:inline-flex; align-items:center; padding:2px 9px; border-radius:6px; border:1px dashed #444d56; font-size:9px; color:#6e7681; font-family:monospace; white-space:nowrap; flex-shrink:0; gap:4px;">
+            <span style="font-size:10px;">⬦</span> fork
+          </span>
+        </div>
+
+        <!-- Parallel section: left + right border lines -->
+        <div style="display:flex; gap:0; margin-left:6px; margin-bottom:8px;">
+          <!-- Left border = fork indicator -->
+          <div style="width:3px; background:linear-gradient(to bottom, #30363d, #30363d); border-radius:2px 0 0 2px; margin-right:10px; flex-shrink:0;"></div>
+
+          <div style="display:flex; flex-direction:column; gap:6px; flex:1; min-width:0;">
+
+            <!-- Row 2a: explorer path -->
+            <div style="display:flex; align-items:center; gap:4px; flex-wrap:nowrap; overflow-x:auto; padding:1px 0;">
+              <span style="display:inline-flex; align-items:center; padding:3px 9px; border-radius:12px; background:#1f6feb; font-size:10px; color:white; font-family:monospace; white-space:nowrap; flex-shrink:0;">explorer</span>
+              <span style="color:#8b949e; font-size:11px; flex-shrink:0;">→</span>
+              <span style="display:inline-flex; align-items:center; padding:3px 8px; border-radius:12px; background:#f0883e; font-size:10px; color:white; font-family:monospace; white-space:nowrap; flex-shrink:0;">glob</span>
+              <span style="color:#8b949e; font-size:11px; flex-shrink:0;">→</span>
+              <span style="display:inline-flex; align-items:center; padding:3px 8px; border-radius:12px; background:#f0883e; font-size:10px; color:white; font-family:monospace; white-space:nowrap; flex-shrink:0;">read×5</span>
+              <span style="color:#8b949e; font-size:11px; flex-shrink:0;">→</span>
+              <span style="display:inline-flex; align-items:center; padding:3px 8px; border-radius:12px; background:#f0883e; font-size:10px; color:white; font-family:monospace; white-space:nowrap; flex-shrink:0;">grep</span>
+              <span style="color:#8b949e; font-size:11px; flex-shrink:0;">→</span>
+              <span style="display:inline-flex; align-items:center; padding:3px 8px; border-radius:12px; background:#8957e5; font-size:10px; color:white; font-family:monospace; white-space:nowrap; flex-shrink:0;">LLM</span>
+              <span style="color:#8b949e; font-size:11px; flex-shrink:0;">→</span>
+              <span style="display:inline-flex; align-items:center; padding:3px 9px; border-radius:12px; background:#238636; font-size:10px; color:white; font-family:monospace; white-space:nowrap; flex-shrink:0;">results</span>
+            </div>
+
+            <!-- Row 2b: architect path -->
+            <div style="display:flex; align-items:center; gap:4px; flex-wrap:nowrap; overflow-x:auto; padding:1px 0;">
+              <span style="display:inline-flex; align-items:center; padding:3px 9px; border-radius:12px; background:#1f6feb; font-size:10px; color:white; font-family:monospace; white-space:nowrap; flex-shrink:0;">architect</span>
+              <span style="color:#8b949e; font-size:11px; flex-shrink:0;">→</span>
+              <span style="display:inline-flex; align-items:center; padding:3px 8px; border-radius:12px; background:#8957e5; font-size:10px; color:white; font-family:monospace; white-space:nowrap; flex-shrink:0;">LLM reason</span>
+              <span style="color:#8b949e; font-size:11px; flex-shrink:0;">→</span>
+              <span style="display:inline-flex; align-items:center; padding:3px 8px; border-radius:12px; background:#f0883e; font-size:10px; color:white; font-family:monospace; white-space:nowrap; flex-shrink:0;">read×3</span>
+              <span style="color:#8b949e; font-size:11px; flex-shrink:0;">→</span>
+              <span style="display:inline-flex; align-items:center; padding:3px 8px; border-radius:12px; background:#8957e5; font-size:10px; color:white; font-family:monospace; white-space:nowrap; flex-shrink:0;">LLM design</span>
+              <span style="color:#8b949e; font-size:11px; flex-shrink:0;">→</span>
+              <span style="display:inline-flex; align-items:center; padding:3px 9px; border-radius:12px; background:#238636; font-size:10px; color:white; font-family:monospace; white-space:nowrap; flex-shrink:0;">design</span>
+            </div>
+
+          </div>
+
+          <!-- Right border = merge indicator -->
+          <div style="width:3px; background:#30363d; border-radius:0 2px 2px 0; margin-left:10px; flex-shrink:0;"></div>
+        </div><!-- /parallel section -->
+
+        <!-- Row 3: post-merge -->
+        <div style="display:flex; align-items:center; gap:5px; flex-wrap:nowrap; overflow-x:auto; padding:1px 0;">
+          <span style="display:inline-flex; align-items:center; padding:2px 9px; border-radius:6px; border:1px dashed #444d56; font-size:9px; color:#6e7681; font-family:monospace; white-space:nowrap; flex-shrink:0; gap:4px;">
+            <span style="font-size:10px;">⬦</span> merge
+          </span>
+          <span style="color:#8b949e; font-size:12px; flex-shrink:0; line-height:1;">→</span>
+          <span style="display:inline-flex; align-items:center; padding:3px 9px; border-radius:12px; background:#8957e5; font-size:10px; color:white; font-family:monospace; white-space:nowrap; flex-shrink:0;">LLM Synth</span>
+          <span style="color:#8b949e; font-size:12px; flex-shrink:0; line-height:1;">→</span>
+          <span style="display:inline-flex; align-items:center; padding:3px 9px; border-radius:12px; background:#f0883e; font-size:10px; color:white; font-family:monospace; white-space:nowrap; flex-shrink:0;">builder</span>
+          <span style="color:#8b949e; font-size:12px; flex-shrink:0; line-height:1;">→</span>
+          <span style="display:inline-flex; align-items:center; padding:3px 8px; border-radius:12px; background:#f0883e; font-size:10px; color:white; font-family:monospace; white-space:nowrap; flex-shrink:0;">write</span>
+          <span style="color:#8b949e; font-size:12px; flex-shrink:0; line-height:1;">→</span>
+          <span style="display:inline-flex; align-items:center; padding:3px 8px; border-radius:12px; background:#f0883e; font-size:10px; color:white; font-family:monospace; white-space:nowrap; flex-shrink:0;">pytest</span>
+          <span style="color:#8b949e; font-size:12px; flex-shrink:0; line-height:1;">→</span>
+          <span style="display:inline-flex; align-items:center; padding:3px 10px; border-radius:12px; background:#238636; font-size:10px; color:white; font-family:monospace; white-space:nowrap; flex-shrink:0;">Done</span>
+        </div>
+
+      </div><!-- /mockup dark box -->
+    </div><!-- /mockup padding -->
+
+    <!-- Card body -->
+    <div class="card-body" style="padding:0 20px 18px;">
+      <div style="color:#484f58; font-size:10px; margin-bottom:9px; font-style:italic;">Inspired by: GitHub Actions, CI/CD pipelines, Apache Airflow</div>
+      <div style="display:flex; flex-direction:column; gap:5px;">
+        <div style="font-size:12px; line-height:1.55;">
+          <span style="color:#3fb950; font-weight:600;">✓ </span>
+          <span style="color:#3fb950; font-weight:500;">Shows data flow and dependencies.</span>
+          <span style="color:#8b949e;"> Parallel paths obvious. Great for understanding WHY.</span>
+        </div>
+        <div style="font-size:12px; line-height:1.55;">
+          <span style="color:#f0883e; font-weight:600;">✗ </span>
+          <span style="color:#f0883e; font-weight:500;">Layout gets complex with many nodes.</span>
+          <span style="color:#8b949e;"> Doesn't show duration. Harder to implement.</span>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /Card B -->
+
+
+  <!-- ═══════════════════════════════════════════════════════
+       CARD C — Collapsible Trace + Detail Panel
+  ═══════════════════════════════════════════════════════ -->
+  <div class="card" data-choice="hybrid" onclick="toggleSelect(this)"
+       onmouseover="if(!this.style.outline)this.style.borderColor='#484f58'"
+       onmouseout="if(!this.style.outline)this.style.borderColor='#30363d'"
+       style="background:#0d1117; border:1px solid #30363d; border-radius:12px; cursor:pointer; overflow:hidden; transition:border-color 0.12s; user-select:none;">
+
+    <!-- Header -->
+    <div style="padding:15px 20px 12px; border-bottom:1px solid #21262d; display:flex; align-items:center; gap:12px;">
+      <div style="width:30px; height:30px; border-radius:50%; background:rgba(63,185,80,0.15); border:1px solid rgba(63,185,80,0.4); display:flex; align-items:center; justify-content:center; flex-shrink:0;">
+        <span style="color:#3fb950; font-size:13px; font-weight:700; font-family:monospace;">C</span>
+      </div>
+      <div>
+        <div style="font-size:14px; font-weight:600; color:#e6edf3; line-height:1.3;">Collapsible Trace + Detail Panel</div>
+        <div style="font-size:11px; color:#8b949e; margin-top:2px;">Two-pane · tree with collapse/expand · detail on click</div>
+      </div>
+    </div>
+
+    <!-- Mockup -->
+    <div style="padding:14px 20px 10px;">
+      <div style="background:#161b22; border-radius:8px; overflow:hidden; border:1px solid #21262d;">
+
+        <!-- Toolbar strip -->
+        <div style="background:#0d1117; padding:6px 12px; border-bottom:1px solid #21262d; display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+          <span style="color:#8b949e; font-size:10px; font-family:monospace;">session: root-session</span>
+          <span style="color:#30363d;">|</span>
+          <span style="color:#3fb950; font-size:10px; font-family:monospace; font-weight:600;">● success</span>
+          <span style="color:#30363d;">|</span>
+          <span style="color:#8b949e; font-size:10px; font-family:monospace;">45s &nbsp;·&nbsp; 3 agents &nbsp;·&nbsp; 9 tools</span>
+          <div style="flex:1;"></div>
+          <span style="color:#6e7681; font-size:10px; font-family:monospace; border:1px solid #30363d; border-radius:4px; padding:1px 7px; background:#161b22;">DAG</span>
+          <span style="color:#58a6ff; font-size:10px; font-family:monospace; border:1px solid #1f6feb; border-radius:4px; padding:1px 7px; background:rgba(31,111,235,0.1);">Trace ✓</span>
+        </div>
+
+        <!-- Two-panel layout -->
+        <div style="display:flex; min-height:218px;">
+
+          <!-- LEFT PANEL: collapsible trace (65%) -->
+          <div style="flex:0 0 65%; padding:10px 8px 10px 10px; border-right:1px solid #21262d; box-sizing:border-box; overflow:hidden;">
+
+            <!-- Row 1: root-session (expanded) -->
+            <div style="margin-bottom:3px; display:flex; align-items:center; gap:5px;">
+              <span style="color:#8b949e; font-size:10px; flex-shrink:0; font-family:monospace; width:12px; text-align:center;">▼</span>
+              <div style="flex:1; height:22px; background:#1f6feb; border-radius:3px; display:flex; align-items:center; padding:0 8px; box-sizing:border-box; min-width:0;">
+                <span style="color:rgba(255,255,255,0.9); font-size:10px; font-family:monospace; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">root-session — 45s</span>
+              </div>
+            </div>
+
+            <!-- Row 2: explorer (expanded + SELECTED) -->
+            <div style="margin-bottom:3px; margin-left:14px; border-left:2px solid #58a6ff; background:rgba(88,166,255,0.07); border-radius:0 3px 3px 0; padding:2px 5px 2px 0; display:flex; align-items:center; gap:5px;">
+              <span style="color:#58a6ff; font-size:10px; flex-shrink:0; font-family:monospace; width:12px; text-align:center; margin-left:5px;">▼</span>
+              <div style="width:60%; height:22px; background:#8957e5; border-radius:3px; display:flex; align-items:center; padding:0 8px; box-sizing:border-box; flex-shrink:0;">
+                <span style="color:rgba(255,255,255,0.9); font-size:10px; font-family:monospace; white-space:nowrap; overflow:hidden;">explorer — 12s</span>
+              </div>
+            </div>
+
+            <!-- Row 3: explorer children (double-indented, expanded) -->
+            <div style="margin-bottom:3px; margin-left:32px; display:flex; align-items:center; gap:3px;">
+              <div style="height:14px; background:#f0883e; border-radius:3px; padding:0 6px; display:flex; align-items:center; flex-shrink:0;">
+                <span style="color:rgba(255,255,255,0.85); font-size:8px; font-family:monospace; white-space:nowrap;">glob</span>
+              </div>
+              <div style="height:14px; background:#f0883e; border-radius:3px; padding:0 6px; width:46px; display:flex; align-items:center; flex-shrink:0; box-sizing:border-box;">
+                <span style="color:rgba(255,255,255,0.85); font-size:8px; font-family:monospace; white-space:nowrap;">read×5</span>
+              </div>
+              <div style="height:14px; background:#f0883e; border-radius:3px; padding:0 6px; display:flex; align-items:center; flex-shrink:0;">
+                <span style="color:rgba(255,255,255,0.85); font-size:8px; font-family:monospace; white-space:nowrap;">grep</span>
+              </div>
+            </div>
+
+            <!-- Row 4: architect (collapsed) -->
+            <div style="margin-bottom:3px; margin-left:16px; display:flex; align-items:center; gap:5px;">
+              <span style="color:#8b949e; font-size:10px; flex-shrink:0; font-family:monospace; width:12px; text-align:center;">▶</span>
+              <div style="width:55%; height:22px; background:#3fb950; border-radius:3px; display:flex; align-items:center; padding:0 8px; box-sizing:border-box; flex-shrink:0;">
+                <span style="color:rgba(255,255,255,0.9); font-size:10px; font-family:monospace; white-space:nowrap; overflow:hidden;">architect — 18s</span>
+              </div>
+              <span style="background:#21262d; color:#8b949e; font-size:8px; font-family:monospace; padding:2px 6px; border-radius:10px; white-space:nowrap; flex-shrink:0; border:1px solid #30363d;">5 events</span>
+            </div>
+
+            <!-- Row 5: builder (collapsed) -->
+            <div style="margin-left:16px; display:flex; align-items:center; gap:5px;">
+              <span style="color:#8b949e; font-size:10px; flex-shrink:0; font-family:monospace; width:12px; text-align:center;">▶</span>
+              <div style="width:50%; height:22px; background:#f0883e; border-radius:3px; display:flex; align-items:center; padding:0 8px; box-sizing:border-box; flex-shrink:0;">
+                <span style="color:rgba(255,255,255,0.9); font-size:10px; font-family:monospace; white-space:nowrap; overflow:hidden;">builder — 15s</span>
+              </div>
+              <span style="background:#21262d; color:#8b949e; font-size:8px; font-family:monospace; padding:2px 6px; border-radius:10px; white-space:nowrap; flex-shrink:0; border:1px solid #30363d;">8 events</span>
+            </div>
+
+          </div><!-- /left panel -->
+
+          <!-- RIGHT PANEL: detail (35%) -->
+          <div style="flex:1; padding:10px 11px; box-sizing:border-box; overflow:hidden;">
+
+            <!-- Agent name + subtitle -->
+            <div style="margin-bottom:9px; padding-bottom:8px; border-bottom:1px solid #21262d;">
+              <div style="font-size:13px; font-weight:600; color:#e6edf3; font-family:system-ui,sans-serif; margin-bottom:2px; display:flex; align-items:center; gap:6px;">
+                <span>explorer</span>
+                <span style="font-size:9px; background:rgba(137,87,229,0.2); color:#a371f7; padding:1px 6px; border-radius:10px; font-weight:500; font-family:monospace;">agent</span>
+              </div>
+              <div style="font-size:9px; color:#6e7681; font-family:monospace;">child agent &nbsp;·&nbsp; 12s &nbsp;·&nbsp; 4 tool calls</div>
+            </div>
+
+            <!-- Summary fields -->
+            <div style="display:flex; flex-direction:column; gap:6px; margin-bottom:9px;">
+              <div>
+                <div style="font-size:8px; color:#484f58; font-family:monospace; text-transform:uppercase; letter-spacing:0.6px; margin-bottom:2px;">Input</div>
+                <div style="font-size:10px; color:#c9d1d9; font-family:monospace; line-height:1.4;">Survey the authentication module</div>
+              </div>
+              <div>
+                <div style="font-size:8px; color:#484f58; font-family:monospace; text-transform:uppercase; letter-spacing:0.6px; margin-bottom:2px;">Output</div>
+                <div style="font-size:10px; color:#c9d1d9; font-family:monospace; line-height:1.4; overflow:hidden; white-space:nowrap; text-overflow:ellipsis;">Found 23 files, 14 auth refs…</div>
+              </div>
+              <div>
+                <div style="font-size:8px; color:#484f58; font-family:monospace; text-transform:uppercase; letter-spacing:0.6px; margin-bottom:2px;">Tokens</div>
+                <div style="font-size:10px; color:#c9d1d9; font-family:monospace;">3.3k in <span style="color:#6e7681;">/</span> 2.1k out</div>
+              </div>
+            </div>
+
+            <!-- JSON preview -->
+            <div style="background:#0d1117; border:1px solid #21262d; border-radius:5px; padding:7px 8px; font-family:'SFMono-Regular',Consolas,monospace; font-size:9px; line-height:1.65; overflow:hidden;">
+              <span style="color:#8b949e;">{</span><br>
+              &nbsp;&nbsp;<span style="color:#79c0ff;">"agent"</span><span style="color:#8b949e;">:</span> <span style="color:#a5d6ff;">"foundation:explorer"</span><span style="color:#8b949e;">,</span><br>
+              &nbsp;&nbsp;<span style="color:#79c0ff;">"instruction"</span><span style="color:#8b949e;">:</span> <span style="color:#a5d6ff;">"Survey the auth…"</span><span style="color:#8b949e;">,</span><br>
+              &nbsp;&nbsp;<span style="color:#79c0ff;">"status"</span><span style="color:#8b949e;">:</span> <span style="color:#3fb950;">"success"</span><span style="color:#8b949e;">,</span><br>
+              &nbsp;&nbsp;<span style="color:#79c0ff;">"duration_ms"</span><span style="color:#8b949e;">:</span> <span style="color:#f0883e;">12400</span><br>
+              <span style="color:#8b949e;">}</span>
+            </div>
+
+          </div><!-- /right panel -->
+        </div><!-- /two-panel -->
+
+      </div><!-- /mockup dark box -->
+    </div><!-- /mockup padding -->
+
+    <!-- Card body -->
+    <div class="card-body" style="padding:0 20px 18px;">
+      <div style="color:#484f58; font-size:10px; margin-bottom:9px; font-style:italic;">Inspired by: Chrome DevTools Performance tab, Perfetto</div>
+      <div style="display:flex; flex-direction:column; gap:5px;">
+        <div style="font-size:12px; line-height:1.55;">
+          <span style="color:#3fb950; font-weight:600;">✓ </span>
+          <span style="color:#3fb950; font-weight:500;">Best of both: nesting + duration + detail on demand.</span>
+          <span style="color:#8b949e;"> Collapse manages complexity.</span>
+        </div>
+        <div style="font-size:12px; line-height:1.55;">
+          <span style="color:#f0883e; font-weight:600;">✗ </span>
+          <span style="color:#f0883e; font-weight:500;">More complex to build.</span>
+          <span style="color:#8b949e;"> Data flow between agents less visible.</span>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /Card C -->
+
+</div><!-- /.cards -->
+
+
+<!-- ═══════════════════════════════════════════════════════
+     RECOMMENDATION CALLOUT
+═══════════════════════════════════════════════════════ -->
+<div style="margin-top:6px; background:rgba(88,166,255,0.08); border:1px solid rgba(88,166,255,0.2); border-radius:10px; padding:16px 20px; font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif;">
+  <div style="display:flex; align-items:center; gap:8px; margin-bottom:8px;">
+    <span style="font-size:15px;">★</span>
+    <span style="font-size:14px; font-weight:700; color:#58a6ff;">Recommendation: C — Collapsible Trace + Detail</span>
+  </div>
+  <div style="font-size:13px; color:#c9d1d9; line-height:1.65;">
+    The trace-with-detail pattern is proven (Chrome DevTools, Perfetto). Nesting shows the agent tree naturally, bar width shows duration, collapse/expand manages deep sessions, and the detail panel gives event data without losing context. You can always add a DAG view later as a secondary visualization.
+  </div>
+</div>

@@ -1,0 +1,495 @@
+<!-- Timeline-First Swimlane View — Content Fragment -->
+
+<!-- ── Title Area ─────────────────────────────────────────────────────────── -->
+<div style="margin-bottom: 28px; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif;">
+  <div style="display: flex; align-items: baseline; gap: 12px; margin-bottom: 8px;">
+    <h2 style="color: #e6edf3; font-size: 22px; font-weight: 600; margin: 0; letter-spacing: -0.3px;">
+      Timeline-First Swimlane View
+    </h2>
+    <span style="background: rgba(88,166,255,0.15); color: #58a6ff; font-size: 10px; font-weight: 600; letter-spacing: 0.6px; padding: 2px 8px; border-radius: 20px; border: 1px solid rgba(88,166,255,0.3); text-transform: uppercase;">
+      MOCKUP
+    </span>
+  </div>
+  <p style="color: #8b949e; font-size: 14px; margin: 0; line-height: 1.5;">
+    Scenario: User asks
+    <span style="color: #c9d1d9; font-style: italic; background: rgba(139,148,158,0.1); padding: 1px 6px; border-radius: 4px;">'refactor the auth module'</span>
+    — root delegates explorer + architect <strong style="color: #c9d1d9; font-weight: 500;">in parallel</strong>, waits, synthesizes, then builder implements
+  </p>
+</div>
+
+<!-- ── Main Visualization Container ─────────────────────────────────────── -->
+<div style="background: #0d1117; border-radius: 12px; padding: 24px; overflow-x: auto; border: 1px solid #21262d; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif;">
+  <div style="min-width: 720px;">
+
+    <!-- ── Time Axis ───────────────────────────────────────────────────── -->
+    <div style="display: flex; margin-bottom: 10px; align-items: flex-end;">
+      <!-- Left gutter (matches label column) -->
+      <div style="width: 160px; flex-shrink: 0;"></div>
+      <!-- Time labels -->
+      <div style="flex: 1; position: relative; height: 18px;">
+        <span style="position: absolute; left: 0%;    top: 0; font-family: 'SF Mono','Monaco','Inconsolata','Roboto Mono',monospace; color: #8b949e; font-size: 11px; white-space: nowrap;">0s</span>
+        <span style="position: absolute; left: 11.11%; top: 0; transform: translateX(-50%); font-family: 'SF Mono','Monaco','Inconsolata','Roboto Mono',monospace; color: #8b949e; font-size: 11px; white-space: nowrap;">5s</span>
+        <span style="position: absolute; left: 22.22%; top: 0; transform: translateX(-50%); font-family: 'SF Mono','Monaco','Inconsolata','Roboto Mono',monospace; color: #8b949e; font-size: 11px; white-space: nowrap;">10s</span>
+        <span style="position: absolute; left: 33.33%; top: 0; transform: translateX(-50%); font-family: 'SF Mono','Monaco','Inconsolata','Roboto Mono',monospace; color: #8b949e; font-size: 11px; white-space: nowrap;">15s</span>
+        <span style="position: absolute; left: 44.44%; top: 0; transform: translateX(-50%); font-family: 'SF Mono','Monaco','Inconsolata','Roboto Mono',monospace; color: #8b949e; font-size: 11px; white-space: nowrap;">20s</span>
+        <span style="position: absolute; left: 55.56%; top: 0; transform: translateX(-50%); font-family: 'SF Mono','Monaco','Inconsolata','Roboto Mono',monospace; color: #8b949e; font-size: 11px; white-space: nowrap;">25s</span>
+        <span style="position: absolute; left: 66.67%; top: 0; transform: translateX(-50%); font-family: 'SF Mono','Monaco','Inconsolata','Roboto Mono',monospace; color: #8b949e; font-size: 11px; white-space: nowrap;">30s</span>
+        <span style="position: absolute; left: 77.78%; top: 0; transform: translateX(-50%); font-family: 'SF Mono','Monaco','Inconsolata','Roboto Mono',monospace; color: #8b949e; font-size: 11px; white-space: nowrap;">35s</span>
+        <span style="position: absolute; left: 88.89%; top: 0; transform: translateX(-50%); font-family: 'SF Mono','Monaco','Inconsolata','Roboto Mono',monospace; color: #8b949e; font-size: 11px; white-space: nowrap;">40s</span>
+        <span style="position: absolute; left: 100%;  top: 0; transform: translateX(-100%); font-family: 'SF Mono','Monaco','Inconsolata','Roboto Mono',monospace; color: #8b949e; font-size: 11px; white-space: nowrap;">45s</span>
+      </div>
+    </div>
+
+    <!-- ── Swimlane Section ────────────────────────────────────────────── -->
+    <!-- All swimlanes share a relative wrapper so the grid overlay spans them all -->
+    <div style="position: relative;">
+
+      <!-- Grid Line Overlay — faint vertical ticks every 5s (11.11% each) -->
+      <div style="
+        position: absolute; left: 160px; right: 0; top: 0; bottom: 0;
+        pointer-events: none; z-index: 0;
+        background-image: repeating-linear-gradient(
+          90deg,
+          transparent 0,
+          transparent calc(100% / 9 - 1px),
+          #21262d calc(100% / 9 - 1px),
+          #21262d calc(100% / 9)
+        );
+      "></div>
+
+      <!-- ── SWIMLANE 1 — Root Session ─────────────────────────────────── -->
+      <div style="display: flex; align-items: center; margin-bottom: 10px; position: relative; z-index: 1;">
+
+        <!-- Label -->
+        <div style="width: 160px; flex-shrink: 0; display: flex; align-items: center; gap: 9px; padding-right: 14px;">
+          <div style="width: 9px; height: 9px; border-radius: 50%; background: #58a6ff; flex-shrink: 0; box-shadow: 0 0 6px rgba(88,166,255,0.5);"></div>
+          <div>
+            <div style="color: #e6edf3; font-size: 13px; font-weight: 600; white-space: nowrap; line-height: 1.3;">Root Session</div>
+            <div style="color: #8b949e; font-size: 10px; white-space: nowrap; letter-spacing: 0.2px;">orchestrator</div>
+          </div>
+        </div>
+
+        <!-- Timeline Row (height 36px, position relative for absolute blocks) -->
+        <div style="flex: 1; position: relative; height: 36px;">
+
+          <!-- USR: 0–3% -->
+          <div title="User: Refactor the auth module"
+               style="position: absolute; left: 0%; width: 3%; height: 36px; top: 0;
+                      background: #1f6feb; border-radius: 4px;
+                      display: flex; align-items: center; justify-content: center;
+                      cursor: pointer; overflow: hidden;">
+            <span style="color: #fff; font-size: 9px; font-weight: 700; white-space: nowrap; letter-spacing: 0.3px;">USR</span>
+          </div>
+
+          <!-- LLM Planning: 3.5–9% (6% wide) -->
+          <div title="LLM → Planning (1.2k tokens) — decompose task into explorer + architect subtasks"
+               style="position: absolute; left: 3.5%; width: 5.5%; height: 36px; top: 0;
+                      background: linear-gradient(90deg, #1f6feb 0%, #388bfd 100%); border-radius: 4px;
+                      display: flex; align-items: center; justify-content: center;
+                      cursor: pointer; overflow: hidden;">
+            <span style="color: #fff; font-size: 9px; font-weight: 500; white-space: nowrap; padding: 0 3px;">LLM</span>
+          </div>
+
+          <!-- Spawn Explorer: 9.5–11% (1.5% wide) -->
+          <div title="Spawn agent: explorer — discover auth module files &amp; call graph"
+               style="position: absolute; left: 9.5%; width: 1.5%; height: 36px; top: 0;
+                      background: #f0883e; border-radius: 4px;
+                      display: flex; align-items: center; justify-content: center;
+                      cursor: pointer; overflow: hidden;">
+            <span style="color: #fff; font-size: 11px; line-height: 1;">↓</span>
+          </div>
+
+          <!-- Spawn Architect: 11.5–13% (1.5% wide) -->
+          <div title="Spawn agent: zen-architect — design refactored auth architecture"
+               style="position: absolute; left: 11.5%; width: 1.5%; height: 36px; top: 0;
+                      background: #f0883e; border-radius: 4px;
+                      display: flex; align-items: center; justify-content: center;
+                      cursor: pointer; overflow: hidden;">
+            <span style="color: #fff; font-size: 11px; line-height: 1;">↓</span>
+          </div>
+
+          <!-- Waiting (explorer + architect): 13.5–54.5% (41% wide) -->
+          <div title="Waiting: blocked on explorer + zen-architect — both running in parallel"
+               style="position: absolute; left: 13.5%; width: 41%; height: 36px; top: 0;
+                      background: repeating-linear-gradient(
+                        90deg,
+                        rgba(99,110,123,0.22) 0px, rgba(99,110,123,0.22) 14px,
+                        rgba(13,17,23,0.4)    14px, rgba(13,17,23,0.4)    28px
+                      );
+                      border: 1.5px dashed #30363d; border-radius: 4px; box-sizing: border-box;
+                      display: flex; align-items: center; justify-content: center;
+                      cursor: pointer; overflow: hidden;">
+            <span style="color: #636e7b; font-size: 10px; font-style: italic; white-space: nowrap; letter-spacing: 0.2px;">waiting for agents…</span>
+          </div>
+
+          <!-- LLM Synthesize: 55–62.5% (7.5% wide) -->
+          <div title="LLM → Synthesize results (2.1k tokens) — merge explorer findings + architect design plan"
+               style="position: absolute; left: 55%; width: 7.5%; height: 36px; top: 0;
+                      background: linear-gradient(90deg, #1f6feb 0%, #388bfd 100%); border-radius: 4px;
+                      display: flex; align-items: center; justify-content: center;
+                      cursor: pointer; overflow: hidden;">
+            <span style="color: #fff; font-size: 9px; font-weight: 500; white-space: nowrap; padding: 0 3px;">synth</span>
+          </div>
+
+          <!-- Spawn Builder: 63–64.5% (1.5% wide) -->
+          <div title="Spawn agent: modular-builder — implement the refactored auth module"
+               style="position: absolute; left: 63%; width: 1.5%; height: 36px; top: 0;
+                      background: #f0883e; border-radius: 4px;
+                      display: flex; align-items: center; justify-content: center;
+                      cursor: pointer; overflow: hidden;">
+            <span style="color: #fff; font-size: 11px; line-height: 1;">↓</span>
+          </div>
+
+          <!-- Waiting (builder): 65–88.5% (23.5% wide) -->
+          <div title="Waiting: blocked on modular-builder — write, test, fix cycle in progress"
+               style="position: absolute; left: 65%; width: 23.5%; height: 36px; top: 0;
+                      background: repeating-linear-gradient(
+                        90deg,
+                        rgba(99,110,123,0.22) 0px, rgba(99,110,123,0.22) 14px,
+                        rgba(13,17,23,0.4)    14px, rgba(13,17,23,0.4)    28px
+                      );
+                      border: 1.5px dashed #30363d; border-radius: 4px; box-sizing: border-box;
+                      display: flex; align-items: center; justify-content: center;
+                      cursor: pointer; overflow: hidden;">
+            <span style="color: #636e7b; font-size: 10px; font-style: italic; white-space: nowrap; letter-spacing: 0.2px;">waiting for agents…</span>
+          </div>
+
+          <!-- DONE: 89–95% (6% wide) -->
+          <div title="DONE — refactored auth module delivered; all tests pass"
+               style="position: absolute; left: 89%; width: 6%; height: 36px; top: 0;
+                      background: #238636; border-radius: 4px;
+                      display: flex; align-items: center; justify-content: center;
+                      cursor: pointer; overflow: hidden;">
+            <span style="color: #fff; font-size: 9px; font-weight: 700; white-space: nowrap; letter-spacing: 0.4px;">DONE</span>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Divider: orchestrator ↔ child agents -->
+      <div style="display: flex; margin-bottom: 10px; position: relative; z-index: 1;">
+        <div style="width: 160px; flex-shrink: 0;"></div>
+        <div style="flex: 1; height: 1px; background: linear-gradient(90deg, #21262d 0%, rgba(33,38,45,0.2) 100%);"></div>
+      </div>
+
+      <!-- ── SWIMLANE 2 — explorer ─────────────────────────────────────── -->
+      <div style="display: flex; align-items: center; margin-bottom: 8px; position: relative; z-index: 1;">
+
+        <!-- Label (indented 20px) -->
+        <div style="width: 160px; flex-shrink: 0; display: flex; align-items: center; gap: 8px; padding-right: 12px; padding-left: 20px; box-sizing: border-box;">
+          <!-- Tree connector hint -->
+          <div style="display: flex; align-items: center; flex-shrink: 0;">
+            <div style="width: 2px; height: 12px; background: #21262d; margin-right: 4px; border-radius: 1px;"></div>
+            <div style="width: 7px; height: 7px; border-radius: 50%; background: #a371f7; box-shadow: 0 0 5px rgba(163,113,247,0.4);"></div>
+          </div>
+          <div>
+            <div style="color: #c9d1d9; font-size: 12px; font-weight: 600; white-space: nowrap; line-height: 1.3;">explorer</div>
+            <div style="color: #8b949e; font-size: 10px; white-space: nowrap;">child agent</div>
+          </div>
+        </div>
+
+        <!-- Timeline Row (height 32px) -->
+        <div style="flex: 1; position: relative; height: 32px;">
+
+          <!-- LLM: 11–15% (4% wide) -->
+          <div title="LLM → Explore codebase structure (0.8k tokens) — identify auth-related files"
+               style="position: absolute; left: 11%; width: 4%; height: 32px; top: 0;
+                      background: linear-gradient(90deg, #8957e5 0%, #a371f7 100%); border-radius: 4px;
+                      display: flex; align-items: center; justify-content: center;
+                      cursor: pointer; overflow: hidden;">
+            <span style="color: #fff; font-size: 9px; font-weight: 500; white-space: nowrap; padding: 0 2px;">LLM</span>
+          </div>
+
+          <!-- glob: 15.5–18% (2.5% wide) -->
+          <div title="glob(**/*.py) → 23 files found in auth/, middleware/, decorators/"
+               style="position: absolute; left: 15.5%; width: 2.5%; height: 32px; top: 0;
+                      background: #da3633; border-radius: 4px;
+                      display: flex; align-items: center; justify-content: center;
+                      cursor: pointer; overflow: hidden;">
+            <span style="color: #fff; font-size: 9px; white-space: nowrap; padding: 0 2px;">glob</span>
+          </div>
+
+          <!-- read×5: 18.5–26% (7.5% wide) -->
+          <div title="read_file × 5 — auth.py, middleware.py, decorators.py, utils.py, tests/test_auth.py"
+               style="position: absolute; left: 18.5%; width: 7.5%; height: 32px; top: 0;
+                      background: #da3633; border-radius: 4px;
+                      display: flex; align-items: center; justify-content: center;
+                      cursor: pointer; overflow: hidden;">
+            <span style="color: #fff; font-size: 9px; white-space: nowrap; padding: 0 3px;">read ×5</span>
+          </div>
+
+          <!-- grep: 26.5–30% (3.5% wide) -->
+          <div title="grep(authenticate) → 14 matches across 6 files"
+               style="position: absolute; left: 26.5%; width: 3.5%; height: 32px; top: 0;
+                      background: #da3633; border-radius: 4px;
+                      display: flex; align-items: center; justify-content: center;
+                      cursor: pointer; overflow: hidden;">
+            <span style="color: #fff; font-size: 9px; white-space: nowrap; padding: 0 2px;">grep</span>
+          </div>
+
+          <!-- LLM synthesize: 30.5–36% (5.5% wide) -->
+          <div title="LLM → Summarize findings (1.4k tokens) — call graph, deps, hotspots"
+               style="position: absolute; left: 30.5%; width: 5.5%; height: 32px; top: 0;
+                      background: linear-gradient(90deg, #8957e5 0%, #a371f7 100%); border-radius: 4px;
+                      display: flex; align-items: center; justify-content: center;
+                      cursor: pointer; overflow: hidden;">
+            <span style="color: #fff; font-size: 9px; font-weight: 500; white-space: nowrap; padding: 0 2px;">LLM</span>
+          </div>
+
+          <!-- return: 36.5–38.5% (2% wide) -->
+          <div title="Return summary to parent — 23 files, 14 call sites, dependency graph"
+               style="position: absolute; left: 36.5%; width: 2%; height: 32px; top: 0;
+                      background: #238636; border-radius: 4px;
+                      display: flex; align-items: center; justify-content: center;
+                      cursor: pointer; overflow: hidden;">
+            <span style="color: #fff; font-size: 12px; line-height: 1;">↩</span>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- ── SWIMLANE 3 — zen-architect ─────────────────────────────── -->
+      <div style="display: flex; align-items: center; margin-bottom: 8px; position: relative; z-index: 1;">
+
+        <!-- Label (indented 20px) -->
+        <div style="width: 160px; flex-shrink: 0; display: flex; align-items: center; gap: 8px; padding-right: 12px; padding-left: 20px; box-sizing: border-box;">
+          <div style="display: flex; align-items: center; flex-shrink: 0;">
+            <div style="width: 2px; height: 12px; background: #21262d; margin-right: 4px; border-radius: 1px;"></div>
+            <div style="width: 7px; height: 7px; border-radius: 50%; background: #3fb950; box-shadow: 0 0 5px rgba(63,185,80,0.4);"></div>
+          </div>
+          <div>
+            <div style="color: #c9d1d9; font-size: 12px; font-weight: 600; white-space: nowrap; line-height: 1.3;">zen-architect</div>
+            <div style="color: #8b949e; font-size: 10px; white-space: nowrap;">child agent</div>
+          </div>
+        </div>
+
+        <!-- Timeline Row (height 32px) -->
+        <div style="flex: 1; position: relative; height: 32px;">
+
+          <!-- LLM reasoning: 13–22.5% (9.5% wide) ← BOTTLENECK -->
+          <div title="LLM → Deep reasoning on auth architecture (3.2k tokens) — the longest single block"
+               style="position: absolute; left: 13%; width: 9.5%; height: 32px; top: 0;
+                      background: linear-gradient(90deg, #238636 0%, #3fb950 100%); border-radius: 4px;
+                      display: flex; align-items: center; justify-content: center;
+                      cursor: pointer; overflow: hidden;
+                      outline: 1.5px solid rgba(63,185,80,0.4);">
+            <span style="color: #fff; font-size: 9px; font-weight: 500; white-space: nowrap; padding: 0 3px;">LLM (reasoning)</span>
+          </div>
+
+          <!-- read×3: 23–27.5% (4.5% wide) -->
+          <div title="read_file × 3 — auth_schema.py, models.py, config/auth_settings.py"
+               style="position: absolute; left: 23%; width: 4.5%; height: 32px; top: 0;
+                      background: #da3633; border-radius: 4px;
+                      display: flex; align-items: center; justify-content: center;
+                      cursor: pointer; overflow: hidden;">
+            <span style="color: #fff; font-size: 9px; white-space: nowrap; padding: 0 2px;">read ×3</span>
+          </div>
+
+          <!-- LLM design: 28–41.5% (13.5% wide) -->
+          <div title="LLM → Generate design plan (4.1k tokens) — modular auth, JWT refresh, RBAC layer"
+               style="position: absolute; left: 28%; width: 13.5%; height: 32px; top: 0;
+                      background: linear-gradient(90deg, #238636 0%, #3fb950 100%); border-radius: 4px;
+                      display: flex; align-items: center; justify-content: center;
+                      cursor: pointer; overflow: hidden;">
+            <span style="color: #fff; font-size: 9px; font-weight: 500; white-space: nowrap; padding: 0 3px;">LLM (design)</span>
+          </div>
+
+          <!-- return: 42–44% (2% wide) -->
+          <div title="Return design plan to parent — architecture spec, file map, refactor checklist"
+               style="position: absolute; left: 42%; width: 2%; height: 32px; top: 0;
+                      background: #238636; border-radius: 4px;
+                      display: flex; align-items: center; justify-content: center;
+                      cursor: pointer; overflow: hidden;">
+            <span style="color: #fff; font-size: 12px; line-height: 1;">↩</span>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- ── SWIMLANE 4 — modular-builder ──────────────────────────── -->
+      <div style="display: flex; align-items: center; margin-bottom: 4px; position: relative; z-index: 1;">
+
+        <!-- Label (indented 20px) -->
+        <div style="width: 160px; flex-shrink: 0; display: flex; align-items: center; gap: 8px; padding-right: 12px; padding-left: 20px; box-sizing: border-box;">
+          <div style="display: flex; align-items: center; flex-shrink: 0;">
+            <div style="width: 2px; height: 12px; background: #21262d; margin-right: 4px; border-radius: 1px;"></div>
+            <div style="width: 7px; height: 7px; border-radius: 50%; background: #f0883e; box-shadow: 0 0 5px rgba(240,136,62,0.4);"></div>
+          </div>
+          <div>
+            <div style="color: #c9d1d9; font-size: 12px; font-weight: 600; white-space: nowrap; line-height: 1.3;">modular-builder</div>
+            <div style="color: #8b949e; font-size: 10px; white-space: nowrap;">child agent</div>
+          </div>
+        </div>
+
+        <!-- Timeline Row (height 32px) -->
+        <div style="flex: 1; position: relative; height: 32px;">
+
+          <!-- LLM plan: 65–67.5% (2.5% wide) -->
+          <div title="LLM → Plan implementation (0.9k tokens) — file-by-file edit sequence"
+               style="position: absolute; left: 65%; width: 2.5%; height: 32px; top: 0;
+                      background: linear-gradient(90deg, #bd5a11 0%, #f0883e 100%); border-radius: 4px;
+                      display: flex; align-items: center; justify-content: center;
+                      cursor: pointer; overflow: hidden;">
+            <span style="color: #fff; font-size: 9px; font-weight: 500; white-space: nowrap; padding: 0 2px;">LLM</span>
+          </div>
+
+          <!-- write: 68–71.5% (3.5% wide) -->
+          <div title="write_file — auth/core.py (new modular implementation, 312 lines)"
+               style="position: absolute; left: 68%; width: 3.5%; height: 32px; top: 0;
+                      background: #da3633; border-radius: 4px;
+                      display: flex; align-items: center; justify-content: center;
+                      cursor: pointer; overflow: hidden;">
+            <span style="color: #fff; font-size: 9px; white-space: nowrap; padding: 0 2px;">write</span>
+          </div>
+
+          <!-- edit: 72–74.5% (2.5% wide) -->
+          <div title="edit_file — auth/middleware.py (updated import paths, 3 hunks)"
+               style="position: absolute; left: 72%; width: 2.5%; height: 32px; top: 0;
+                      background: #da3633; border-radius: 4px;
+                      display: flex; align-items: center; justify-content: center;
+                      cursor: pointer; overflow: hidden;">
+            <span style="color: #fff; font-size: 9px; white-space: nowrap; padding: 0 2px;">edit</span>
+          </div>
+
+          <!-- pytest (check): 75–79.5% (4.5% wide) -->
+          <div title="pytest → 3 failures — auth token expiry, middleware chain order, import cycle"
+               style="position: absolute; left: 75%; width: 4.5%; height: 32px; top: 0;
+                      background: #da3633; border-radius: 4px;
+                      display: flex; align-items: center; justify-content: center;
+                      cursor: pointer; overflow: hidden;">
+            <span style="color: #fff; font-size: 9px; white-space: nowrap; padding: 0 2px;">pytest</span>
+          </div>
+
+          <!-- LLM fix: 80–82.5% (2.5% wide) -->
+          <div title="LLM → Diagnose &amp; fix test failures (1.1k tokens)"
+               style="position: absolute; left: 80%; width: 2.5%; height: 32px; top: 0;
+                      background: linear-gradient(90deg, #bd5a11 0%, #f0883e 100%); border-radius: 4px;
+                      display: flex; align-items: center; justify-content: center;
+                      cursor: pointer; overflow: hidden;">
+            <span style="color: #fff; font-size: 9px; font-weight: 500; white-space: nowrap; padding: 0 2px;">LLM</span>
+          </div>
+
+          <!-- edit: 83–85% (2% wide) -->
+          <div title="edit_file — auth/core.py (fix token expiry logic, 2 hunks)"
+               style="position: absolute; left: 83%; width: 2%; height: 32px; top: 0;
+                      background: #da3633; border-radius: 4px;
+                      display: flex; align-items: center; justify-content: center;
+                      cursor: pointer; overflow: hidden;">
+            <span style="color: #fff; font-size: 9px; white-space: nowrap; padding: 0 2px;">edit</span>
+          </div>
+
+          <!-- pytest (pass): 85.5–90% (4.5% wide) -->
+          <div title="pytest → all 47 tests pass ✓ (0 failures, 0 warnings)"
+               style="position: absolute; left: 85.5%; width: 4.5%; height: 32px; top: 0;
+                      background: #da3633; border-radius: 4px;
+                      display: flex; align-items: center; justify-content: center;
+                      cursor: pointer; overflow: hidden;">
+            <span style="color: #fff; font-size: 9px; white-space: nowrap; padding: 0 2px;">pytest</span>
+          </div>
+
+          <!-- return: 90.5–92.5% (2% wide) -->
+          <div title="Return implementation summary to parent — all tests green, ready for review"
+               style="position: absolute; left: 90.5%; width: 2%; height: 32px; top: 0;
+                      background: #238636; border-radius: 4px;
+                      display: flex; align-items: center; justify-content: center;
+                      cursor: pointer; overflow: hidden;">
+            <span style="color: #fff; font-size: 12px; line-height: 1;">↩</span>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+    <!-- ── End Swimlane Section ──────────────────────────────────────── -->
+
+    <!-- ── Legend ─────────────────────────────────────────────────────── -->
+    <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 6px 20px; padding-left: 160px; margin-top: 20px; margin-bottom: 18px; padding-top: 14px; border-top: 1px solid #21262d;">
+
+      <!-- User message -->
+      <div style="display: flex; align-items: center; gap: 6px;">
+        <div style="width: 14px; height: 14px; background: #1f6feb; border-radius: 3px; flex-shrink: 0;"></div>
+        <span style="color: #8b949e; font-size: 12px;">User message</span>
+      </div>
+
+      <!-- LLM call -->
+      <div style="display: flex; align-items: center; gap: 6px;">
+        <div style="width: 14px; height: 14px; background: linear-gradient(90deg, #1f6feb, #388bfd); border-radius: 3px; flex-shrink: 0;"></div>
+        <span style="color: #8b949e; font-size: 12px;">LLM call</span>
+      </div>
+
+      <!-- Tool call -->
+      <div style="display: flex; align-items: center; gap: 6px;">
+        <div style="width: 14px; height: 14px; background: #da3633; border-radius: 3px; flex-shrink: 0;"></div>
+        <span style="color: #8b949e; font-size: 12px;">Tool call</span>
+      </div>
+
+      <!-- Agent spawn -->
+      <div style="display: flex; align-items: center; gap: 6px;">
+        <div style="width: 14px; height: 14px; background: #f0883e; border-radius: 3px; flex-shrink: 0;"></div>
+        <span style="color: #8b949e; font-size: 12px;">Agent spawn</span>
+      </div>
+
+      <!-- Complete / return -->
+      <div style="display: flex; align-items: center; gap: 6px;">
+        <div style="width: 14px; height: 14px; background: #238636; border-radius: 3px; flex-shrink: 0;"></div>
+        <span style="color: #8b949e; font-size: 12px;">Complete / return</span>
+      </div>
+
+      <!-- Waiting -->
+      <div style="display: flex; align-items: center; gap: 6px;">
+        <div style="width: 14px; height: 14px; flex-shrink: 0; border-radius: 3px; box-sizing: border-box;
+          background: repeating-linear-gradient(
+            90deg,
+            rgba(99,110,123,0.5) 0px, rgba(99,110,123,0.5) 4px,
+            rgba(13,17,23,0.5)   4px, rgba(13,17,23,0.5)   8px
+          );
+          border: 1px dashed #444d56;"></div>
+        <span style="color: #8b949e; font-size: 12px;">Waiting (blocked on children)</span>
+      </div>
+
+    </div>
+
+    <!-- ── Insight Callout ─────────────────────────────────────────────── -->
+    <div style="
+      padding: 16px 20px;
+      background: rgba(88,166,255,0.08);
+      border: 1px solid rgba(88,166,255,0.2);
+      border-radius: 8px;
+    ">
+      <h3 style="
+        color: #58a6ff;
+        font-size: 13px;
+        font-weight: 600;
+        margin: 0 0 10px 0;
+        letter-spacing: 0.1px;
+        display: flex; align-items: center; gap: 6px;
+      ">
+        <span style="font-size: 14px;">🔍</span>
+        What you see at a glance:
+      </h3>
+      <ul style="color: #c9d1d9; font-size: 13px; margin: 0; padding-left: 18px; line-height: 1.85;">
+        <li>
+          <strong style="color: #e6edf3; font-weight: 500;">Parallelism</strong>
+          — explorer and architect ran simultaneously, overlapping from ~5s to ~19s
+        </li>
+        <li>
+          <strong style="color: #e6edf3; font-weight: 500;">Bottleneck</strong>
+          — architect's reasoning LLM call was the longest single block (highlighted)
+        </li>
+        <li>
+          <strong style="color: #e6edf3; font-weight: 500;">Flow</strong>
+          — parent waited, synthesized results at ~25s, then spawned builder
+        </li>
+        <li>
+          <strong style="color: #e6edf3; font-weight: 500;">Depth</strong>
+          — click any block to see full event detail (tokens, args, output)
+        </li>
+        <li>
+          <strong style="color: #e6edf3; font-weight: 500;">Tree structure</strong>
+          — indented swimlanes show the agent hierarchy at a glance
+        </li>
+      </ul>
+    </div>
+
+  </div>
+</div>
