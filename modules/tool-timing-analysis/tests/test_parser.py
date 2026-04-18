@@ -217,3 +217,123 @@ def test_extract_delegation_failed():
 def test_extract_delegation_non_delegation_event():
     event = {"event": "llm:request", "data": {}}
     assert extract_delegation_info(event) is None
+
+
+# --- detect_turns ---
+
+from amplifier_module_tool_timing_analysis.parser import detect_turns  # noqa: E402
+
+
+def test_detect_turns_single_turn():
+    """Single turn with prompt:submit and prompt:complete bookends."""
+    events = [
+        {"ts": "2026-01-01T00:00:00+00:00", "event": "session:start", "data": {}},
+        {
+            "ts": "2026-01-01T00:00:01+00:00",
+            "event": "prompt:submit",
+            "data": {"prompt": "Hello world"},
+        },
+        {"ts": "2026-01-01T00:00:02+00:00", "event": "llm:request", "data": {}},
+        {
+            "ts": "2026-01-01T00:00:07+00:00",
+            "event": "llm:response",
+            "duration_ms": 4500,
+            "data": {"usage": {"input": 100, "output": 50}},
+        },
+        {
+            "ts": "2026-01-01T00:00:08+00:00",
+            "event": "prompt:complete",
+            "data": {"prompt": "Hello world"},
+        },
+    ]
+    turns = detect_turns(events)
+    assert len(turns) == 1
+    assert turns[0]["prompt"] == "Hello world"
+    assert turns[0]["start_index"] == 1
+    assert turns[0]["end_index"] == 4
+    assert turns[0]["is_active"] is False
+
+
+def test_detect_turns_multiple():
+    """Two complete turns."""
+    events = [
+        {
+            "ts": "2026-01-01T00:00:01+00:00",
+            "event": "prompt:submit",
+            "data": {"prompt": "First"},
+        },
+        {"ts": "2026-01-01T00:00:05+00:00", "event": "prompt:complete", "data": {}},
+        {
+            "ts": "2026-01-01T00:00:10+00:00",
+            "event": "prompt:submit",
+            "data": {"prompt": "Second"},
+        },
+        {"ts": "2026-01-01T00:00:15+00:00", "event": "prompt:complete", "data": {}},
+    ]
+    turns = detect_turns(events)
+    assert len(turns) == 2
+    assert turns[0]["prompt"] == "First"
+    assert turns[1]["prompt"] == "Second"
+
+
+def test_detect_turns_active_turn_no_complete():
+    """Turn without prompt:complete is marked as active."""
+    events = [
+        {
+            "ts": "2026-01-01T00:00:01+00:00",
+            "event": "prompt:submit",
+            "data": {"prompt": "In progress"},
+        },
+        {"ts": "2026-01-01T00:00:05+00:00", "event": "llm:request", "data": {}},
+    ]
+    turns = detect_turns(events)
+    assert len(turns) == 1
+    assert turns[0]["is_active"] is True
+
+
+def test_detect_turns_preamble_events():
+    """Events before first prompt:submit are preamble (no turn)."""
+    events = [
+        {"ts": "2026-01-01T00:00:00+00:00", "event": "session:start", "data": {}},
+        {"ts": "2026-01-01T00:00:00.100+00:00", "event": "session:start", "data": {}},
+        {
+            "ts": "2026-01-01T00:00:01+00:00",
+            "event": "prompt:submit",
+            "data": {"prompt": "Hello"},
+        },
+        {"ts": "2026-01-01T00:00:05+00:00", "event": "prompt:complete", "data": {}},
+    ]
+    turns = detect_turns(events)
+    assert len(turns) == 1
+    assert turns[0]["preamble_count"] == 2
+
+
+def test_detect_turns_no_prompt_submit():
+    """Session with no prompt:submit gets a synthetic turn."""
+    events = [
+        {"ts": "2026-01-01T00:00:00+00:00", "event": "session:start", "data": {}},
+        {"ts": "2026-01-01T00:00:02+00:00", "event": "llm:request", "data": {}},
+        {"ts": "2026-01-01T00:00:07+00:00", "event": "llm:response", "data": {}},
+    ]
+    turns = detect_turns(events)
+    assert len(turns) == 1
+    assert turns[0]["prompt"] == "(no prompt \u2014 background/automated session)"
+
+
+def test_detect_turns_empty():
+    turns = detect_turns([])
+    assert turns == []
+
+
+def test_detect_turns_prompt_truncated():
+    """Long prompts are truncated to 100 chars."""
+    events = [
+        {
+            "ts": "2026-01-01T00:00:01+00:00",
+            "event": "prompt:submit",
+            "data": {"prompt": "A" * 200},
+        },
+        {"ts": "2026-01-01T00:00:05+00:00", "event": "prompt:complete", "data": {}},
+    ]
+    turns = detect_turns(events)
+    assert len(turns[0]["prompt"]) <= 103  # 100 + "..."

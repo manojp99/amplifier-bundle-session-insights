@@ -130,6 +130,89 @@ def pair_tool_calls(events: list[dict]) -> dict[str, dict]:
     return pairs
 
 
+def detect_turns(events: list[dict]) -> list[dict]:
+    """Detect turn boundaries using prompt:submit / prompt:complete bookends.
+
+    Returns list of turn dicts with:
+        index, prompt, start_index, end_index, ts_start, ts_end,
+        is_active, preamble_count, events (sub-list of events in this turn)
+    """
+    if not events:
+        return []
+
+    turns = []
+    current_turn = None
+    preamble_count = 0
+    has_any_prompt_submit = any(e.get("event") == "prompt:submit" for e in events)
+
+    # If no prompt:submit at all, wrap everything in a synthetic turn
+    if not has_any_prompt_submit:
+        return [
+            {
+                "index": 0,
+                "prompt": "(no prompt \u2014 background/automated session)",
+                "start_index": 0,
+                "end_index": len(events) - 1,
+                "ts_start": events[0].get("ts"),
+                "ts_end": events[-1].get("ts"),
+                "is_active": False,
+                "preamble_count": 0,
+                "events": events,
+            }
+        ]
+
+    for i, evt in enumerate(events):
+        event_type = evt.get("event", "")
+
+        if event_type == "prompt:submit":
+            # Close previous turn if still open (back-to-back submits)
+            if current_turn is not None:
+                current_turn["end_index"] = i - 1
+                current_turn["ts_end"] = events[i - 1].get("ts")
+                current_turn["is_active"] = True  # no prompt:complete found
+                current_turn["events"] = events[current_turn["start_index"] : i]
+                turns.append(current_turn)
+
+            # Start new turn
+            prompt_text = evt.get("data", {}).get("prompt", "")
+            if len(prompt_text) > 100:
+                prompt_text = prompt_text[:100] + "..."
+
+            current_turn = {
+                "index": len(turns),
+                "prompt": prompt_text,
+                "start_index": i,
+                "end_index": None,
+                "ts_start": evt.get("ts"),
+                "ts_end": None,
+                "is_active": True,
+                "preamble_count": preamble_count if len(turns) == 0 else 0,
+                "events": [],
+            }
+
+        elif event_type == "prompt:complete" and current_turn is not None:
+            current_turn["end_index"] = i
+            current_turn["ts_end"] = evt.get("ts")
+            current_turn["is_active"] = False
+            current_turn["events"] = events[current_turn["start_index"] : i + 1]
+            turns.append(current_turn)
+            current_turn = None
+
+        elif current_turn is None:
+            # Events before first prompt:submit
+            preamble_count += 1
+
+    # Handle unclosed last turn
+    if current_turn is not None:
+        current_turn["end_index"] = len(events) - 1
+        current_turn["ts_end"] = events[-1].get("ts")
+        current_turn["is_active"] = True
+        current_turn["events"] = events[current_turn["start_index"] :]
+        turns.append(current_turn)
+
+    return turns
+
+
 def extract_delegation_info(event: dict) -> dict | None:
     """Extract delegation metadata from a delegate:* event.
 
