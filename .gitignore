@@ -11,3 +11,6 @@ Thumbs.db
 
 # Node
 node_modules/
+
+# Amplifier local tooling (brainstorm mockups, workspace overrides)
+.superpowers/

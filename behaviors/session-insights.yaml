@@ -1,0 +1,16 @@
+bundle:
+  name: session-insights-behavior
+  version: 1.0.0
+  description: Adds session performance analysis with timing analysis tool and performance analyst agent
+
+tools:
+  - module: tool-timing-analysis
+    source: ../modules/tool-timing-analysis
+
+agents:
+  include:
+    - session-insights:session-performance-analyst
+
+context:
+  include:
+    - session-insights:context/instructions.md
