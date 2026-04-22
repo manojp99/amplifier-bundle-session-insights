@@ -1,0 +1,186 @@
+digraph session_insights_bundle {
+
+    // ── Graph defaults ──────────────────────────────────────────────────────
+    graph [
+        fontname  = "Helvetica Neue,Helvetica,Arial,sans-serif"
+        fontsize  = 12
+        label     = "session-insights  v1.0.0\nDeep session performance analysis with recursive timing breakdown"
+        labelloc  = t
+        rankdir   = TB
+        bgcolor   = "white"
+        pad       = 0.6
+        nodesep   = 0.55
+        ranksep   = 0.9
+        source_hash = "session-insights-v1.0.0-bundle-dot"
+    ]
+    node [
+        fontname  = "Helvetica Neue,Helvetica,Arial,sans-serif"
+        fontsize  = 10
+        style     = filled
+        shape     = box
+        margin    = "0.22,0.12"
+    ]
+    edge [
+        fontname  = "Helvetica Neue,Helvetica,Arial,sans-serif"
+        fontsize  = 9
+        color     = "#555555"
+    ]
+
+    // ── ROOT BUNDLE ─────────────────────────────────────────────────────────
+    bundle_root [
+        label     = "session-insights\nv1.0.0"
+        fillcolor = "#80cbc4"
+        style     = "filled,bold"
+        penwidth  = 2
+        tooltip   = "bundle.md — Deep session performance analysis with recursive timing breakdown"
+    ]
+
+    // ── EXTERNAL REFERENCES (dashed red border, muted fill) ─────────────────
+    foundation_ext [
+        label     = "amplifier-foundation\ngit+github.com/microsoft/amplifier-foundation"
+        fillcolor = "#f5f5f5"
+        color     = "#e57373"
+        style     = "filled,dashed"
+        penwidth  = 1.5
+        tooltip   = "External bundle include — cost borne externally, not counted in local total"
+    ]
+    foundation_session_analyst [
+        label     = "foundation:\nsession-analyst"
+        fillcolor = "#f5f5f5"
+        color     = "#e57373"
+        style     = "filled,dashed"
+        penwidth  = 1.5
+        tooltip   = "External agent — event-level analysis, transcript repair, deep investigation"
+    ]
+
+    // ── BEHAVIORS CLUSTER ───────────────────────────────────────────────────
+    subgraph cluster_behaviors {
+        label     = "Behaviors"
+        style     = filled
+        fillcolor = "#f9f9f9"
+        color     = "#b0bec5"
+        fontname  = "Helvetica Neue,Helvetica,Arial,sans-serif"
+        fontsize  = 11
+
+        session_insights_behavior [
+            label     = "session-insights\nbehavior  v1.0.0"
+            fillcolor = "#e0f2f1"
+            tooltip   = "behaviors/session-insights.yaml — Capability package: tool-timing-analysis + session-performance-analyst"
+        ]
+    }
+
+    // ── AGENTS CLUSTER ──────────────────────────────────────────────────────
+    subgraph cluster_agents {
+        label     = "Agents"
+        style     = filled
+        fillcolor = "#f9f9f9"
+        color     = "#b0bec5"
+        fontname  = "Helvetica Neue,Helvetica,Arial,sans-serif"
+        fontsize  = 11
+
+        session_performance_analyst [
+            label     = "session-performance-analyst\nmodel_role: reasoning"
+            fillcolor = "#c8e6c9"
+            tooltip   = "agents/session-performance-analyst.md — Deep timing analysis specialist: bottleneck detection, turn-by-turn breakdown"
+        ]
+    }
+
+    // ── MODULES / TOOLS CLUSTER ─────────────────────────────────────────────
+    subgraph cluster_modules {
+        label     = "Modules / Tools"
+        style     = filled
+        fillcolor = "#f9f9f9"
+        color     = "#b0bec5"
+        fontname  = "Helvetica Neue,Helvetica,Arial,sans-serif"
+        fontsize  = 11
+
+        tool_timing_analysis [
+            label     = "timing_analysis\ntool-timing-analysis  v0.1.0  (Python)"
+            fillcolor = "#bbdefb"
+            tooltip   = "modules/tool-timing-analysis — Deep recursive session timing analysis: turn trees, LLM durations, bottleneck rankings"
+        ]
+    }
+
+    // ── CONTEXT FILES CLUSTER ───────────────────────────────────────────────
+    subgraph cluster_context {
+        label     = "Context Files"
+        style     = filled
+        fillcolor = "#f9f9f9"
+        color     = "#b0bec5"
+        fontname  = "Helvetica Neue,Helvetica,Arial,sans-serif"
+        fontsize  = 11
+
+        instructions_md [
+            label     = "instructions.md\n(routing guidance)"
+            fillcolor = "#e1bee7"
+            tooltip   = "context/instructions.md — When to delegate to session-performance-analyst for perf queries"
+        ]
+    }
+
+    // ── DOCS CLUSTER ────────────────────────────────────────────────────────
+    subgraph cluster_docs {
+        label     = "Docs"
+        style     = filled
+        fillcolor = "#f9f9f9"
+        color     = "#b0bec5"
+        fontname  = "Helvetica Neue,Helvetica,Arial,sans-serif"
+        fontsize  = 11
+
+        timing_guide [
+            label     = "TIMING_GUIDE.md"
+            fillcolor = "#fff9c4"
+            tooltip   = "docs/TIMING_GUIDE.md — Usage guide for timing analysis tool and analyst agent"
+        ]
+    }
+
+    // ── WIRING ──────────────────────────────────────────────────────────────
+
+    // bundle.md → includes
+    bundle_root -> foundation_ext            [ label="includes\n(external)", style=dashed, color="#e57373" ]
+    bundle_root -> session_insights_behavior [ label="includes\nbehavior" ]
+    bundle_root -> instructions_md           [ label="@mention\ncontext", style=dashed, color="#9575cd" ]
+
+    // behavior → components it wires together
+    session_insights_behavior -> tool_timing_analysis        [ label="registers\ntool" ]
+    session_insights_behavior -> session_performance_analyst [ label="includes\nagent" ]
+    session_insights_behavior -> instructions_md             [ label="includes\ncontext", style=dashed, color="#9575cd" ]
+
+    // agent → tool it invokes + external delegation
+    session_performance_analyst -> tool_timing_analysis      [ label="uses", style=dotted, color="#78909c" ]
+    session_performance_analyst -> foundation_session_analyst [ label="delegates to\n(external)", style=dashed, color="#e57373" ]
+
+    // tool → its usage doc
+    tool_timing_analysis -> timing_guide [ label="documented by", style=dotted, color="#aaaaaa" ]
+
+    // summary anchored below the root
+    bundle_root -> summary [ style=invis ]
+
+    // ── LEGEND ──────────────────────────────────────────────────────────────
+    subgraph cluster_legend {
+        label     = "Legend"
+        style     = filled
+        fillcolor = "#fafafa"
+        color     = "#cfd8dc"
+        fontname  = "Helvetica Neue,Helvetica,Arial,sans-serif"
+        fontsize  = 10
+        rank      = sink
+
+        leg_root     [ label="Root Bundle",           fillcolor="#80cbc4", style="filled,bold", penwidth=2, fontsize=9 ]
+        leg_behavior [ label="Behavior",               fillcolor="#e0f2f1", style=filled, fontsize=9 ]
+        leg_agent    [ label="Agent",                  fillcolor="#c8e6c9", style=filled, fontsize=9 ]
+        leg_module   [ label="Module / Tool",          fillcolor="#bbdefb", style=filled, fontsize=9 ]
+        leg_context  [ label="Context File",           fillcolor="#e1bee7", style=filled, fontsize=9 ]
+        leg_external [ label="External (hidden cost)", fillcolor="#f5f5f5", color="#e57373", style="filled,dashed", fontsize=9 ]
+
+        leg_root -> leg_behavior -> leg_agent -> leg_module -> leg_context -> leg_external [ style=invis ]
+    }
+
+    // ── SUMMARY NODE ────────────────────────────────────────────────────────
+    summary [
+        label     = "session-insights  |  1 behavior · 1 agent · 1 tool · 1 context · 1 doc\nExternal: amplifier-foundation  ·  delegates to: foundation:session-analyst"
+        fillcolor = "#eceff1"
+        style     = filled
+        fontsize  = 9
+        shape     = box
+    ]
+}
